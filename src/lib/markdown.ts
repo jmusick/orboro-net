@@ -1,6 +1,7 @@
 import { Marked } from "marked";
 import xss from "xss";
 import hljs from "highlight.js/lib/core";
+import actionscript from "highlight.js/lib/languages/actionscript";
 import bash from "highlight.js/lib/languages/bash";
 import css from "highlight.js/lib/languages/css";
 import javascript from "highlight.js/lib/languages/javascript";
@@ -19,7 +20,7 @@ const { FilterXSS, safeAttrValue } = xss as unknown as typeof import("xss");
 // Only ship the grammars useful for development articles, rather than the
 // full language catalogue. Registered grammars include aliases such as js/ts.
 for (const [name, grammar] of Object.entries({
-  bash, css, javascript, json, lua, markdown, python, sql, typescript, xml, yaml,
+  actionscript, bash, css, javascript, json, lua, markdown, python, sql, typescript, xml, yaml,
 })) {
   hljs.registerLanguage(name, grammar);
 }

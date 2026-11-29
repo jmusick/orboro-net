@@ -10,6 +10,13 @@ test("fenced code uses language aliases and preserves the code's text", () => {
   assert.doesNotMatch(html, /<hello>|style=|<script/);
 });
 
+test("ActionScript fences highlight keywords and numbers", () => {
+  const html = renderMarkdown("```actionscript\nvar below:int = 0;\n```");
+  assert.match(html, /class="hljs language-actionscript"/);
+  assert.match(html, /<span class="hljs-keyword">var<\/span>/);
+  assert.match(html, /<span class="hljs-number">0<\/span>/);
+});
+
 test("unknown and unspecified languages remain escaped plain text", () => {
   for (const language of ["", "unknown", 'unknown\" onclick=\"alert(1)']) {
     const html = renderMarkdown(`\`\`\`${language}\n<script>alert(1)</script>\n\`\`\``);
