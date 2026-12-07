@@ -1,12 +1,12 @@
 # Game hub network: per-game subdomain hubs around orboro.net
 
-2026-12-05 · Draft · Written from an interview with the user
+2026-12-05 · Draft · Written from an interview with the user · Updated 2026-12-07: the Fallout 76 hub is no longer planned
 
 ## Problem and why
 
-orboro.net mixes a personal blog with a growing set of game tools for World of Warcraft and Path of Exile 2, and Fallout 76 tools are coming. Every tool is a shortcode widget on a CMS page in one Worker, which limits how big a tool can grow. Every game also shares one look and one navigation, so someone who only plays WoW has to dig through everything else.
+orboro.net mixes a personal blog with a growing set of game tools for World of Warcraft and Path of Exile 2. Every tool is a shortcode widget on a CMS page in one Worker, which limits how big a tool can grow. Every game also shares one look and one navigation, so someone who only plays WoW has to dig through everything else.
 
-The network gives each game its own hub on its own subdomain (`wow.orboro.net`, `poe.orboro.net`, `fo76.orboro.net`), built in its own repo and deployed as its own Worker. That gives three things:
+The network gives each game its own hub on its own subdomain (`wow.orboro.net`, `poe.orboro.net`), built in its own repo and deployed as its own Worker. That gives three things:
 
 - **Room for bigger apps**, with their own data and bindings.
 - **An individual look per game.**
@@ -14,11 +14,11 @@ The network gives each game its own hub on its own subdomain (`wow.orboro.net`, 
 
 orboro.net stays the network's main site: the blog, comments, member accounts and the launcher homepage. It becomes the shared sign-in for every hub ([#103](https://github.com/jmusick/orboro-net/issues/103)).
 
-A good result is three hubs that each feel like their own site, existing tools moved over with no lost search traffic and no dead links, and orboro.net still showcasing the tools.
+A good result is two hubs that each feel like their own site, existing tools moved over with no lost search traffic and no dead links, and orboro.net still showcasing the tools.
 
 ## Goals
 
-- `wow.orboro.net`, `poe.orboro.net` and `fo76.orboro.net` are live. Each is an Astro 7 site on its own Worker, in its own repo (`jmusick/orboro-wow`, `jmusick/orboro-poe`, `jmusick/orboro-fo76`).
+- `wow.orboro.net` and `poe.orboro.net` are live. Each is an Astro 7 site on its own Worker, in its own repo (`jmusick/orboro-wow`, `jmusick/orboro-poe`).
 - Every WoW and PoE 2 tool on orboro.net today runs on its hub, keeping its current slug at the hub root:
   - WoW: Assisted Combat Analysis, the Midnight S2 M+ interrupt cheat sheet, the Spell Queue Window simulator, Useful WoW Links.
   - PoE 2: Atlas Farming Strategies, the Expedition Rumours cheat sheet, Useful POE2 Links.
@@ -39,7 +39,7 @@ A good result is three hubs that each feel like their own site, existing tools m
 - **A CMS on the hubs.** Hub pages are Markdown/Astro in the hub repo and change by commit.
 - **Comments on hubs.** These will be a later spec built on #103.
 - **Shared sign-in itself.** That's #103. This spec only leaves a place for it in the network bar.
-- **Redesigning the fo76 price guide.** Its features, data and API come from its own spec in the price-scout repo. This spec only fixes how it is built: on the fo76 hub, in Astro on the kit (D30).
+- **A Fallout 76 hub.** It was planned as the first hub, with the PriceScout price guide, and was dropped on 2026-12-07.
 - **Hubs for other games.** Grim Dawn and Enshrouded stay on orboro.net.
 - **Any stack other than Astro on Workers** for a hub. A bigger app uses islands inside Astro.
 - **Per-hub analytics properties.**
@@ -76,7 +76,7 @@ Every link to a moved tool, from search, a bookmark or a forum post, keeps worki
 
 ### orboro.net keeps showcasing hub tools (priority 2)
 
-- **Given** WoW's manifest marks two tools as featured, **when** someone opens the orboro.net homepage, **then** "Your toolkit" shows them, ordered WoW, then PoE, then fo76, then other, linking to the hub URLs.
+- **Given** WoW's manifest marks two tools as featured, **when** someone opens the orboro.net homepage, **then** "Your toolkit" shows them, ordered WoW, then PoE, then other, linking to the hub URLs.
 - **Given** a new tool is added to a hub's manifest and deployed, **then** it appears in orboro.net's `/tools` and under that hub in the Gaming menu once the manifest cache expires, with no orboro-net commit.
 - **Given** a hub is down or its manifest fails validation, **then** orboro.net uses the last good cached copy. With no cached copy, it leaves that hub's tiles and menu entries out, and the page still renders.
 
@@ -105,7 +105,7 @@ Every link to a moved tool, from search, a bookmark or a forum post, keeps worki
 | D3 | Game posts stay on the orboro.net blog. Hubs show their game's latest posts from the existing by-category posts API. | One CMS, one feed, and comments that already work. | user |
 | D4 | Hub pages are Markdown/Astro in the hub repo, with no CMS on the hubs. | A single author, and prose ships with the code it describes. | user |
 | D5 | `orboro-kit` supplies the shared base. Each hub overrides tokens (accent, surfaces, display font), uses its own artwork and can add its own components. | A distinct look per game on a shared layout, with shared accessibility and security standards. | user |
-| D6 | Order: kit first (with orboro.net adopting it), then the fo76 hub with its price guide (D30), then the WoW move, then the PoE move. No deadline. | fo76 tests the kit with nothing to migrate. WoW has the most tools and posts. | user |
+| D6 | Order: kit first (with orboro.net adopting it), then the WoW move, then the PoE move. No deadline. | WoW has the most tools and posts, so it proves the kit and the redirect map first. (Originally an fo76 hub came before WoW, to test the kit with nothing to migrate. Dropped 2026-12-07.) | user |
 | D7 | Moved tools keep their slugs at the hub root, so `/pages/x` redirects to `<hub>/x`. The hub home is at `/`. | A mechanical redirect map. | user |
 | D8 | Hubs launch without comments. Existing threads stay in D1. | Keeps the migration from waiting on #103 plus cross-site comments. | user |
 | D9 | Each hub publishes `tools.json`, which also marks its featured tools and their order. orboro.net builds "Your toolkit", `/tools` and the Gaming menu's hub entries from those files. | Each hub owns its tool list, and a new tool needs no orboro-net change. | user |
@@ -125,12 +125,11 @@ Every link to a moved tool, from search, a bookmark or a forum post, keeps worki
 | D23 | Manifest data is validated and cached by orboro.net with the Workers Cache API, the same way bookmark data is today (schema, size caps, https URLs only, short timeout). A failure falls back to the last good copy, then to leaving that hub out. Never a 500. | A hub can't break or slow orboro.net. | agent |
 | D24 | Each hub repo uses the shared `jmusick/ci` workflows and its own project library folder for research inputs. The data generators and their inputs move with their tools. | Matches orboro-net, and keeps each tool's pipeline with its code. | agent |
 | D25 | Each hub builds its own sitemap, canonical URLs, robots rules and structured data from kit helpers. The orboro.net sitemap drops moved pages through their draft status. | Each hub is indexed as its own site. | agent |
-| D26 | fo76 gets a `--game-fo76` tone on orboro.net, alongside `--game-wow` and `--game-poe`, used the same way: topic chips, tiles, kickers and banners only. | fo76 tiles and posts get their own color, inside the existing design rules. | agent |
+| D26 | Dropped 2026-12-07. It added a `--game-fo76` tone for the fo76 hub, which is no longer planned. | | agent |
 | D27 | Search traffic is tracked in a Search Console Domain property for orboro.net, which covers every subdomain. A 28-day click baseline per moved URL is recorded just before each game's move. | One verification for every site, and a fixed number to compare against. | agent |
 | D28 | `/category/world-of-warcraft` and the other category pages stay on orboro.net. The links that point to hubs (the `GAME_HUBS` entries and the related-tools block at the end of posts) go to the hub home and the hub's tool URLs. | Category pages list blog posts, which stay. | agent |
-
-| D29 | The network bar's hub list is hardcoded in the kit, and each hub has a live flag. The bar shows only live hubs. Launching a hub means a kit release, and each site bumps its pin. | No runtime fetching just to draw a header, at the cost of a kit release about three times in total. | user |
-| D30 | The fo76 hub launches with the price guide as its first tool. The fo76 phase sets up the single Worker the price-scout spec describes (landing page at `/`, `/prices`, the API under `/api/prices/`, and its D1), built in Astro on the kit. `/prices` is the first entry in fo76's `tools.json`. fo76 appears in the network bar and on orboro.net only once `/prices` works. | No empty hub and no unlisted mode. This settles the framework choice the price-scout spec left open (Astro, not React+Vite). | user |
+| D29 | The network bar's hub list is hardcoded in the kit, and each hub has a live flag. The bar shows only live hubs. Launching a hub means a kit release, and each site bumps its pin. | No runtime fetching just to draw a header, at the cost of a kit release about twice in total. | user |
+| D30 | A hub appears in the network bar and on orboro.net only once its tools work on the hub. (This originally also set the fo76 hub's launch around the price guide, dropped 2026-12-07.) | No empty hub and no unlisted mode. | user |
 | D31 | `jmusick/orboro-kit` is a public repo. | Workers Builds and CI install it with no credentials. Its security middleware is already public in orboro-net. | user |
 
 `user` means JD chose it in the interview. `agent` means the interviewer made the call, so check those first.
@@ -171,7 +170,7 @@ Everything else in the existing consent rules stays as it is: GA loads only afte
 
 ## Approaches considered
 
-- **Separate repos with a shared kit (picked).** Each hub deploys, versions and tracks issues on its own, which fits orboro-net's existing release line and CI and the existing `orboro-fo76` repo.
+- **Separate repos with a shared kit (picked).** Each hub deploys, versions and tracks issues on its own, which fits orboro-net's existing release line and CI.
 - **A monorepo with workspaces.** It would make shared changes atomic, but it means restructuring orboro-net and mixing release tags and per-repo workflows. Rejected.
 - **One Worker serving every subdomain by Host header.** It would share the CMS, but each subdomain would still need its own sign-in, plus per-host canonical URLs and CSP handling. It would also give up the room for bigger apps. Rejected.
 
@@ -195,7 +194,7 @@ Everything else in the existing consent rules stays as it is: GA loads only afte
 
 - **The manifest is unreachable, slow, too large or malformed:** orboro.net uses the last good cached copy, or leaves that hub out. Each failure is logged once per cache period.
 - **A manifest entry has a non-https URL or image, or links outside its own hub:** that entry is dropped, and the rest of the manifest is used.
-- **Two hubs' manifests give featured tools the same `order`:** hub order (WoW, then PoE, then fo76) decides first, then `order`, then title.
+- **Two hubs' manifests give featured tools the same `order`:** hub order (WoW, then PoE) decides first, then `order`, then title.
 - **The posts API is down or returns nothing for a hub's category:** the hub home leaves out the posts section.
 - **A redirect is requested for a tool whose hub version isn't live:** it can't be. A tool's redirect entry is added only in the release that follows its parity check (D21).
 - **An old URL has a trailing slash, different capitalization or a query string:** it still gets one 301 to the canonical hub URL, with the query string kept.
@@ -209,7 +208,7 @@ Everything else in the existing consent rules stays as it is: GA loads only afte
 ## Open questions
 
 - **Production comments on tool pages.** The local D1 has none, but production hasn't been checked. JD checks before each game's move. If a tool has a thread, JD decides whether to link it from the hub page, move it to a related orboro.net post, or wait for hub comments. Each affected tool's move is blocked until then.
-- **Each hub's palette, display font and artwork.** These are settled in a design pass at the start of each hub. The kit's set of overridable tokens has to be fixed before the first hub (fo76).
+- **Each hub's palette, display font and artwork.** These are settled in a design pass at the start of each hub. The kit's set of overridable tokens has to be fixed before the first hub (WoW).
 - **GA hostname reporting.** It isn't confirmed that the current GA property needs no extra settings (such as unwanted-referral entries for the sibling hosts) to keep crossing visitors in one session. Check in the GA admin during the kit phase.
 
 ## Left to the builder
