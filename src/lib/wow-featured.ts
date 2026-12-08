@@ -1,12 +1,5 @@
 import { nonceAttr } from "./csp";
-
-function esc(s: string): string {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+import { escapeHtml as esc } from "./html.ts";
 
 const INTRO_PARAGRAPHS = [
   "World of Warcraft is Blizzard Entertainment's long-running MMORPG, two decades of expansions " +

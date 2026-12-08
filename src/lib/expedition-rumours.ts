@@ -1,4 +1,5 @@
 import { nonceAttr } from "./csp";
+import { escapeHtml as esc } from "./html.ts";
 
 interface Rumour {
   id: string;
@@ -35,14 +36,6 @@ const RUMOURS: Rumour[] = [
   { id: "the-last-to-fall",   type: "Boss Encounter", name: "The Last to Fall...", map: "Mournful Cliffside",    aldursOk: false },
   { id: "end-of-the-circle",  type: "Boss Encounter", name: "End of the Circle...", map: "Sprawling Jungle",     aldursOk: false },
 ];
-
-function esc(s: string): string {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 export function generateExpeditionRumourSheet(_attrs: Record<string, string>, nonce?: string): string {
   const sorted = [...RUMOURS].sort((a, b) => a.name.localeCompare(b.name));

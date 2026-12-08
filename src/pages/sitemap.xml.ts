@@ -5,6 +5,7 @@ import { sitemapDate } from '../lib/sitemap';
 import { escapeXml } from '../lib/feed';
 import { TOOL_INDEX_EXCLUDED_SLUGS } from '../lib/tools';
 import { EMBEDS_SHORTCODE_SQL } from '../lib/shortcode-tokens';
+import { contentPath } from "../lib/content-path";
 
 export const GET: APIRoute = async ({ site, locals }) => {
   const BASE = (site ?? new URL('https://orboro.net')).origin;
@@ -36,7 +37,7 @@ export const GET: APIRoute = async ({ site, locals }) => {
       .filter((date): date is string => !!date)
       .sort().at(-1);
     for (const row of rows) {
-      const path = row.page_type === 'post' ? `/blog/${row.slug}` : `/pages/${row.slug}`;
+      const path = contentPath(row.page_type, row.slug);
       contentPages.push({
         loc: `${BASE}${path}`,
         lastmod: sitemapDate(row.updated_at),

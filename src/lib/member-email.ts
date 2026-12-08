@@ -3,6 +3,8 @@
 // plain text plus a minimal HTML twin, carries only a link and a short
 // explanation, and is sent from the one sender the binding allows.
 
+import { escapeHtml } from "./html.ts";
+
 export const MEMBER_EMAIL_FROM = { name: "Orboro.net", email: "no-reply@orboro.net" } as const;
 
 export type MemberEmailKind = "verify" | "email-change" | "reset" | "already-registered";
@@ -11,10 +13,6 @@ export interface MemberEmail {
   subject: string;
   text: string;
   html: string;
-}
-
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
 function compose(subject: string, intro: string, action: { label: string; url: string } | null, outro: string): MemberEmail {

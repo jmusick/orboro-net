@@ -5,6 +5,7 @@ import { requireAdmin, sanitizeSlug } from "../../../lib/http";
 import { pingIndexNow } from "../../../lib/indexnow";
 import { BODY_LIMITS, bodyRejection, formText, readBoundedForm } from "../../../lib/request-limits";
 import { pingWebSub } from "../../../lib/websub";
+import { contentPath } from "../../../lib/content-path";
 
 const TEXT_FIELDS = [
   "id", "title", "slug", "markdown", "summary", "pageType", "status", "featuredImageUrl",
@@ -76,7 +77,7 @@ export const POST: APIRoute = async (context) => {
 
   const isProduction = new URL(context.request.url).hostname === "orboro.net";
   if (status === "published" && isProduction) {
-    const path = pageType === "post" ? `/blog/${slug}` : `/pages/${slug}`;
+    const path = contentPath(pageType, slug);
     await pingIndexNow([`https://orboro.net${path}`]);
     if (pageType === "post") {
       await pingWebSub("https://orboro.net/rss.xml");

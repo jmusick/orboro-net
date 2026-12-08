@@ -6,6 +6,8 @@
 // of Worker-only imports so tests drive it with a node:sqlite stand-in.
 
 import type { MemberDB } from "./members.ts";
+import { contentPath } from "./content-path.ts";
+import { escapeHtml } from "./html.ts";
 
 export const MAX_COMMENT_LENGTH = 10_000;
 /** Replies nest up to this depth (0 = top level); deeper threads continue flat. */
@@ -46,15 +48,7 @@ export function normalizeCommentBody(value: unknown): string | null {
   return body;
 }
 
-export function contentPath(pageType: string, slug: string): string {
-  return pageType === "post" ? `/blog/${slug}` : `/pages/${slug}`;
-}
-
 // ── Rendering ───────────────────────────────────────────────────────────────
-
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
 
 const URL_PATTERN = /\bhttps?:\/\/[^\s<>"']+/g;
 const TRAILING_PUNCTUATION = /[.,!?:;)\]}]+$/;

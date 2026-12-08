@@ -1,4 +1,5 @@
 import { nonceAttr } from "./csp";
+import { escapeHtml as esc } from "./html.ts";
 
 type Tier = "S" | "A" | "B" | "C" | "F";
 
@@ -517,18 +518,6 @@ const STRATEGIES: Strategy[] = [
   { id: "breach-hives", name: "Breach Hives", tier: "F" },
 ];
 
-function esc(s: string): string {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function escAttr(s: string): string {
-  return esc(s).replace(/'/g, "&#39;");
-}
-
 function nl2br(s: string): string {
   return esc(s).split("\n").map((line) => line).join("<br>");
 }
@@ -553,7 +542,7 @@ function dedupeCounted(items: string[]): { text: string; count: number }[] {
 function renderNote(note: StrategyNote): string {
   const body = nl2br(note.text);
   if (note.url) {
-    return `<li class="afs-note"><a href="${escAttr(note.url)}" target="_blank" rel="noopener">${body}</a></li>`;
+    return `<li class="afs-note"><a href="${esc(note.url)}" target="_blank" rel="noopener">${body}</a></li>`;
   }
   return `<li class="afs-note">${body}</li>`;
 }
@@ -564,7 +553,7 @@ function renderLinkRow(links: (StrategyLink | undefined)[]): string {
   return (
     `<div class="afs-linkrow">` +
     items
-      .map((l) => `<a class="afs-linkchip" href="${escAttr(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+      .map((l) => `<a class="afs-linkchip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
       .join("") +
     `</div>`
   );
@@ -619,9 +608,9 @@ function renderAtlasTreeImage(s: Strategy): string {
   if (!ATLAS_TREE_SCREENSHOT_IDS.has(s.id)) return "";
   const caption = s.recommendedBy ? `${s.recommendedBy}'s Atlas Tree setup` : "Atlas Tree setup";
   const src = `/atlas-trees/${s.id}.webp`;
-  const img = `<img src="${escAttr(src)}" alt="${escAttr(caption)}" loading="lazy">`;
+  const img = `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
   const inner = s.atlasTree
-    ? `<a href="${escAttr(s.atlasTree.url)}" target="_blank" rel="noopener">${img}</a>`
+    ? `<a href="${esc(s.atlasTree.url)}" target="_blank" rel="noopener">${img}</a>`
     : img;
   return (
     `<div class="afs-block--tree"><div class="afs-treecard">` +

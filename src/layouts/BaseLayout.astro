@@ -7,6 +7,7 @@ import ConsentBanner from "../components/ConsentBanner.astro";
 import Icon from "../components/Icon.astro";
 import { listNavItems } from "../lib/content";
 import { jsonForHtml } from "../lib/json";
+import { escapeHtml as esc } from "../lib/html";
 import { ClientRouter } from "astro:transitions";
 // Self-hosted so the CSP's `font-src 'self'` holds — no Google Fonts request.
 import "@fontsource-variable/unbounded";
@@ -53,10 +54,6 @@ function buildNavTree(items: typeof navItems, parentId: string | null = null): N
     .filter(i => (i.parentItemId ?? null) === parentId)
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map(i => ({ ...i, children: buildNavTree(items, i.id) }));
-}
-
-function esc(s: string) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function renderDropdownItems(nodes: NavNode[]): string {

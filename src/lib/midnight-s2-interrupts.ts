@@ -1,18 +1,10 @@
 import researchData from "./midnight-s2-interrupt-data.json";
 import communityData from "./midnight-s2-community-tips.json";
 import { nonceAttr } from "./csp";
+import { escapeHtml as esc } from "./html.ts";
 
 type Row = (typeof researchData.rows)[number];
 type CommunityTip = (typeof communityData.tips)[number];
-
-function esc(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function slug(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

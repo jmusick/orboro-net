@@ -15,6 +15,7 @@ import type { CoverCandidate } from "./topics";
 import { TOOL_INDEX_EXCLUDED_SLUGS, type ToolPage } from "./tools";
 // Keep the .ts extension: tests/content.test.ts only adds one for a fixed list of imports.
 import { EMBEDS_SHORTCODE_SQL } from "./shortcode-tokens.ts";
+import { contentPath } from "./content-path.ts";
 
 export { excerptFromMarkdown, summaryOrExcerpt, CARD_EXCERPT_LENGTH } from "./excerpt";
 
@@ -493,10 +494,6 @@ export interface NavItemRecord {
   published: boolean;
 }
 
-function contentPageUrl(pageType: string, slug: string): string {
-  return pageType === "post" ? `/blog/${slug}` : `/pages/${slug}`;
-}
-
 export async function listNavItems(locals: App.Locals): Promise<NavItemRecord[]> {
   const db = getDB(locals);
   if (!db) return [];
@@ -517,7 +514,7 @@ export async function listNavItems(locals: App.Locals): Promise<NavItemRecord[]>
     contentId: row.content_id ?? null,
     path: row.path ?? null,
     // A code-page item (e.g. /tools) carries its own path; others link to their content.
-    url: row.path ?? contentPageUrl(row.content_page_type ?? "page", row.content_slug ?? ""),
+    url: row.path ?? contentPath(row.content_page_type ?? "page", row.content_slug ?? ""),
     sortOrder: row.sort_order,
     parentItemId: row.parent_item_id ?? null,
     published: row.content_id == null || row.content_status === "published",

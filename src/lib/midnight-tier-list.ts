@@ -1,5 +1,6 @@
 import specIcons from "./assisted-combat-spec-icons.json";
 import { nonceAttr } from "./csp";
+import { escapeHtml as esc } from "./html.ts";
 
 type Tier = "S" | "A" | "B" | "C" | "D";
 
@@ -122,14 +123,6 @@ const CREATOR_ACCURACY_TIERS: Record<Tier, CreatorScore[]> = {
     { rank: 13, name: "Kushi", score: 22.1, url: "https://www.youtube.com/watch?v=Ux9DoFKaddY" },
   ],
 };
-
-function esc(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function renderSpec(spec: SpecScore): string {
   const icon = (specIcons as Record<string, string>)[String(spec.specId)];

@@ -1,16 +1,9 @@
 import { fetchBounded, normalizeBookmarks, readLimitedText, type Bookmark } from "./bookmarks-data";
 import { nonceAttr } from "./csp";
+import { escapeHtml as esc } from "./html.ts";
 
 const TAGSTASH_USER = "JD";
 const CACHE_TTL_SECONDS = 600;
-
-function esc(s: string): string {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 // Only validated, bounded results are cached, so an upstream error or
 // malformed body is never replayed for the TTL.
