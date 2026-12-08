@@ -4,7 +4,7 @@ This file covers how JD runs the live site at `https://orboro.net`: the local wo
 
 ## Users
 
-JD is the only admin user. The CMS is admin-only by design (decision on [#16](https://github.com/jmusick/orboro-net/issues/16)); public commenters are separate **member** accounts that can't reach the admin area. Adding non-admin CMS users still needs an ownership and permissions design first. Moderate comments at `/admin/comments` and manage members at `/admin/members`.
+JD is the only admin user. The CMS is admin-only by design; public commenters are separate **member** accounts that can't reach the admin area. Adding non-admin CMS users still needs an ownership and permissions design first. Moderate comments at `/admin/comments` and manage members at `/admin/members`.
 
 ## Workspace boundaries
 
@@ -14,19 +14,19 @@ This repository owns website code, deployed assets, content seeds, migrations, d
 
 ## Issue tracking
 
-Outstanding work is tracked in [GitHub Issues](https://github.com/jmusick/orboro-net/issues). Each issue has a `category:security`, `category:accessibility` or `category:seo` label when one applies, plus a priority:
+Outstanding work is tracked in [GitHub Issues](https://github.com/jmusick/orboro-net/issues). Issues use `bug`, `feature` or `dependencies` for their kind, a `security`, `accessibility` or `seo` label when one applies, and a priority:
 
-- `priority:p1`: address next
-- `priority:p2`: normal planned work
-- `priority:p3`: optional improvement or future prerequisite
+- `p1`: address next
+- `p2`: normal planned work
+- `p3`: optional improvement or future prerequisite
 
-The [October 10 audit issues](https://github.com/jmusick/orboro-net/issues?q=is%3Aissue%20label%3Aaudit%3A2026-10-10) reconcile the earlier reviews against v1.45.1. Historical checklists are evidence, not the current backlog.
+`improve-codebase` marks issues filed by `/improve-codebase`, including its closed run records. Historical checklists are evidence, not the current backlog.
 
 ## Production deployment
 
 - The Worker `orboro-net` builds through Cloudflare Workers Builds, which is connected to GitHub [jmusick/orboro-net](https://github.com/jmusick/orboro-net). A push to `main` runs `npm run build`, then `npx wrangler deploy`. Workers Builds reads `.nvmrc` for its Node version.
 - GitHub Actions CI runs on the same commit independently. It has no deploy role or credentials, so Workers Builds deploys whatever the CI result is, and usually before CI finishes. The `main` ruleset (see Branch rules below) stops failing pull requests from merging, but no GitHub rule stops a commit that reaches `main` from deploying. Check the CI result on a release commit before relying on the deploy.
-- Workers Builds deploys with the `orboro-net build token` selected in the Worker's Builds settings. Its scope was reviewed on October 13, 2026 ([operations.md](operations.md)); narrowing it is [issue #43](https://github.com/jmusick/orboro-net/issues/43).
+- Workers Builds deploys with the `orboro-net build token` selected in the Worker's Builds settings. Its scope was reviewed on October 13, 2026 ([operations.md](operations.md)) and found far wider than a deploy needs; no open issue tracks narrowing it.
 - `wrangler.toml` points at the production D1 database `orboro-db` and the R2 bucket `orboro-net-media`. Uploaded media is served from the custom domain `https://media.orboro.net`, and the bucket's `r2.dev` development URL stays disabled.
 - Custom domains, production secrets and edge security rules are configured in the Cloudflare dashboard. Workers logs and sampled traces are on; check retention and dashboard rules in the Cloudflare account. [operations.md](operations.md) records the last dated check of these settings.
 - Apply new schema migrations locally, verify them, then apply them remotely **before** deploying code that needs them. SQL content seeds are a separate step: pushing code doesn't copy local content into production.
