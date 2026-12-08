@@ -135,6 +135,26 @@ test('a deleted comment with replies stays as an empty placeholder; a leaf is re
   assert.deepEqual(tree.roots, [], 'a placeholder with no live replies disappears');
 });
 
+test('a reply posted while its parent is being deleted survives', async () => {
+  const { db, post, one } = await setup();
+  const top = await post('ma', 'parent text');
+  let reply: string | undefined;
+  // Slips the reply in just before the first write, after any earlier reads.
+  const race = async () => { reply ??= await post('mb', 'late reply', top); };
+  const wrap = (statement: any): any => ({
+    ...statement,
+    bind: (...values: unknown[]) => wrap(statement.bind(...values)),
+    run: async () => { await race(); return statement.run(); },
+  });
+  const racing = {
+    prepare: (sql: string) => wrap(db.prepare(sql)),
+    batch: async (statements: any[]) => { await race(); return db.batch(statements); },
+  };
+  await deleteOwnComment(racing, { commentId: top, memberId: 'ma' });
+  assert.equal(one('SELECT COUNT(*) AS n FROM comments WHERE id = ?', reply)?.n, 1);
+  assert.equal(one('SELECT status FROM comments WHERE id = ?', top)?.status, 'deleted');
+});
+
 test('voting toggles like reddit and one member has one vote', async () => {
   const { db, post } = await setup();
   const id = await post('ma', 'vote on me');

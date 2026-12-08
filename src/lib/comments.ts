@@ -349,15 +349,15 @@ export async function editComment(
  */
 export async function deleteOwnComment(db: MemberDB, input: { commentId: string; memberId: string }): Promise<void> {
   await ownVisibleComment(db, input.commentId, input.memberId);
-  const reply = await db.prepare("SELECT 1 FROM comments WHERE parent_id = ? LIMIT 1").bind(input.commentId).first();
-  if (reply) {
-    await db
-      .prepare("UPDATE comments SET status = 'deleted', body = '', edited_at = NULL WHERE id = ? AND member_id = ?")
-      .bind(input.commentId, input.memberId)
-      .run();
-  } else {
-    await db.prepare("DELETE FROM comments WHERE id = ? AND member_id = ?").bind(input.commentId, input.memberId).run();
-  }
+  // One transaction with no read in between: a reply posted meanwhile must not
+  // be cascade-deleted with its parent.
+  const hasReply = "EXISTS (SELECT 1 FROM comments AS reply WHERE reply.parent_id = comments.id)";
+  await db.batch([
+    db
+      .prepare(`UPDATE comments SET status = 'deleted', body = '', edited_at = NULL WHERE id = ? AND member_id = ? AND ${hasReply}`)
+      .bind(input.commentId, input.memberId),
+    db.prepare(`DELETE FROM comments WHERE id = ? AND member_id = ? AND NOT ${hasReply}`).bind(input.commentId, input.memberId),
+  ]);
 }
 
 /**
