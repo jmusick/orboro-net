@@ -345,6 +345,8 @@ const js = `
       var benchTitle=get('sql-bench-title');if(benchTitle)benchTitle.scrollIntoView({behavior:'smooth',block:'start'});
     }
     function resetTest(){
+      // tick stops only once a test has finished; restarting a live loop would double it.
+      var loopStopped=state.captureDone;
       state.started=false;state.cycleStart=performance.now();state.queued=false;
       state.casts=0;state.clean=0;state.totalGap=0;state.presses=[];state.testPresses=[];
       state.captureActive=false;state.captureDone=false;state.captureStart=0;
@@ -356,7 +358,7 @@ const js = `
       updateMetrics();renderSettings();renderComparison();
       var fill=get('sql-timer-fill');if(fill)fill.style.width='100%';
       var live=get('sql-live-status');if(live){live.hidden=true;live.classList.remove('stopped');}
-      requestAnimationFrame(tick);
+      if(loopStopped)requestAnimationFrame(tick);
     }
     function processArrival(){
       if(!root.isConnected)return;
