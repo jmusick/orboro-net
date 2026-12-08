@@ -1,18 +1,7 @@
 /** Pure parsers shared by the offline data generator and its tests. */
+import { parseCsvRows } from './csv.mjs';
 export function parseCsv(text) {
-  const rows = []; let row = [], field = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c !== '"') field += c;
-      else if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') { row.push(field); field = ''; }
-    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
-    else if (c !== '\r' && c !== '\uFEFF') field += c;
-  }
-  if (quoted) throw new Error('Unterminated CSV quote');
-  if (field || row.length) { row.push(field); rows.push(row); }
+  const rows = parseCsvRows(text);
   const header = rows.shift();
   return rows.filter((r) => r.length > 1).map((r) => {
     if (r.length !== header.length) throw new Error('CSV column count mismatch');

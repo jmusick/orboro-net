@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseCsvRows } from "./lib/csv.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(repoRoot, "src", "lib", "midnight-s2-interrupt-data.json");
@@ -8,49 +9,10 @@ const sheetId = "122p6pq_9IeUA29ybuUrhTaCB4yLlRrtm2Khd1BbkZbA";
 const sheetUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/edit?usp=sharing`;
 const csvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Cheat%20Sheet`;
 
-function parseCsv(input) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-
-  for (let i = 0; i < input.length; i += 1) {
-    const char = input[i];
-    if (quoted) {
-      if (char === '"' && input[i + 1] === '"') {
-        field += '"';
-        i += 1;
-      } else if (char === '"') {
-        quoted = false;
-      } else {
-        field += char;
-      }
-    } else if (char === '"') {
-      quoted = true;
-    } else if (char === ",") {
-      row.push(field);
-      field = "";
-    } else if (char === "\n") {
-      row.push(field.replace(/\r$/, ""));
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += char;
-    }
-  }
-
-  if (field.length || row.length) {
-    row.push(field.replace(/\r$/, ""));
-    rows.push(row);
-  }
-  return rows;
-}
-
 const response = await fetch(csvUrl, { headers: { "User-Agent": "Orboro data generator" } });
 if (!response.ok) throw new Error(`Google Sheets export failed: ${response.status} ${response.statusText}`);
 
-const table = parseCsv(await response.text()).filter((row) => row.some((cell) => cell.trim()));
+const table = parseCsvRows(await response.text()).filter((row) => row.some((cell) => cell.trim()));
 const header = table.shift();
 const expectedHeader = [
   "Dungeon",

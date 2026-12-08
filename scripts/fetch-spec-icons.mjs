@@ -17,6 +17,7 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
+import { parseCsvRows } from "./lib/csv.mjs";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const dataPath = path.join(repoRoot, "src", "lib", "assisted-combat-data.json");
@@ -36,24 +37,6 @@ const specs = research.specs.map((spec) => ({
   key: `${spec.gameClass}|${spec.spec}`,
 }));
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-    if (quoted) {
-      if (char !== '"') field += char;
-      else if (text[i + 1] === '"') { field += '"'; i++; }
-      else quoted = false;
-    } else if (char === '"') quoted = true;
-    else if (char === ",") { row.push(field); field = ""; }
-    else if (char === "\n") { row.push(field); field = ""; rows.push(row); row = []; }
-    else if (char !== "\r") field += char;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
-
 async function loadExistingMap() {
   try {
     return JSON.parse(await fs.readFile(mapPath, "utf8"));
@@ -68,7 +51,7 @@ async function fetchIconFileIds() {
   const url = `https://wago.tools/db2/ChrSpecialization/csv?build=${research.liveBuild}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`ChrSpecialization fetch failed: ${res.status} ${url}`);
-  const rows = parseCsv(await res.text());
+  const rows = parseCsvRows(await res.text());
   const header = rows.shift();
   const idIndex = header.indexOf("ID");
   const iconIndex = header.indexOf("SpellIconFileID");
