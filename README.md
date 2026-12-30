@@ -154,6 +154,7 @@ Generate a new IndexNow key rather than reusing the published one. The SQL files
 - `npm run d1:migrate:local` / `d1:migrate:remote` apply migrations
 - `npm run cf:types` regenerates the Cloudflare worker types
 - `npm run media:migrate` previews moving content images from `public/images` to R2 (see [Media](#media))
+- `npm run data:atlas-farming` rebuilds the Atlas farming tier list from the research CSVs outside this repository (set `ATLAS_FARMING_RESEARCH_ROOT` to a dated snapshot)
 - `npm run data:midnight-s2-interrupts` rebuilds the interrupt reference data from its public Google Sheets source
 - `npm run data:spec-icons` downloads vendored WoW spec icons; `-- --resolve` refreshes the ID map and `-- --force` refreshes images
 - `npm run data:assisted-combat` rebuilds the Blizzard/SimulationCraft comparison from pinned research inputs outside this repository (set `ASSISTED_COMBAT_RESEARCH_ROOT`; see the generator for required DB2 exports, baseline files and SimC snapshot)

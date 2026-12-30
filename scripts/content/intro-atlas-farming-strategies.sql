@@ -1,6 +1,6 @@
 -- Issue #21: intro prose for "Atlas Farming Strategies". Idempotent; safe to re-run.
 -- Adds visible intro text above the widget so the page gets a useful meta description.
--- The rest of the markdown is the production content as read on 2026-10-11.
+-- The rest of the markdown is the production content as read on 2026-10-11. Intro updated for patch 1.0 on 2026-12-30.
 -- Apply: npx wrangler d1 execute DB --remote --file=./scripts/content/intro-atlas-farming-strategies.sql
 PRAGMA foreign_keys = ON;
 
@@ -21,7 +21,7 @@ VALUES (
   '3b00f95a-87f8-4db2-82d6-489aeeb8c023',
   'atlas-farming-strategies',
   'Atlas Farming Strategies',
-  'Currency farming strategies for the Path of Exile 2 Atlas in the 0.5 update, ranked S to F. Each entry expands to show its waystone and tablet setup, Atlas Tree and notes, for players deciding what to run at endgame.
+  'Currency farming strategies for the Path of Exile 2 Atlas in patch 1.0, ranked S to F. Each entry expands to show its Atlas Master passives, waystone and tablet setup, map targets and the creators behind it, for players deciding what to run at endgame.
 
 {{atlas_farming_strategies}}',
   'page',
