@@ -235,19 +235,21 @@
           "figure": "About 250 divines in a day"
         },
         {
-          "creator": "DEADRABB1T",
-          "url": "https://www.youtube.com/watch?v=XgC_zWCdiWc",
-          "figure": ""
-        },
-        {
           "creator": "Moxsy",
           "url": "https://www.youtube.com/watch?v=rhr1NCbrztQ",
           "figure": "First 50 divines"
         },
         {
+          "creator": "DEADRABB1T",
+          "url": "https://www.youtube.com/watch?v=XgC_zWCdiWc",
+          "figure": "",
+          "shared": "run"
+        },
+        {
           "creator": "Sleepy Cat",
           "url": "https://www.youtube.com/watch?v=64jA4xlRR3Y",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -351,14 +353,15 @@
           "figure": "400+ divines raw shown; title says 1,000+"
         },
         {
-          "creator": "Path of Evening",
-          "url": "https://www.youtube.com/watch?v=UruLD2zed9c",
-          "figure": ""
-        },
-        {
           "creator": "UncoveringExile",
           "url": "https://www.youtube.com/watch?v=aATq_arDAmU",
           "figure": "50-60, up to 100, div/hour claimed"
+        },
+        {
+          "creator": "Path of Evening",
+          "url": "https://www.youtube.com/watch?v=UruLD2zed9c",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -489,14 +492,15 @@
           "figure": "13-14 div/map after costs (15 maps); about 60 div/hour"
         },
         {
-          "creator": "DEADRABB1T",
-          "url": "https://www.youtube.com/watch?v=ORcCZM8wW_w",
-          "figure": ""
-        },
-        {
           "creator": "LancerHut",
           "url": "https://www.youtube.com/watch?v=PMAQlyqWAN4",
           "figure": "88 div in 14 maps, about 48 after costs"
+        },
+        {
+          "creator": "DEADRABB1T",
+          "url": "https://www.youtube.com/watch?v=ORcCZM8wW_w",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -589,24 +593,9 @@
           "figure": "3 div/map for 0.5 spent (30 maps)"
         },
         {
-          "creator": "ronarray",
-          "url": "https://www.youtube.com/watch?v=V5aldzG2DGE",
-          "figure": ""
-        },
-        {
           "creator": "DropGrifter",
           "url": "https://www.youtube.com/watch?v=I1qG0_UDn-o",
           "figure": "About 300 divines in 20-25 hours"
-        },
-        {
-          "creator": "Sheepishly",
-          "url": "https://www.youtube.com/watch?v=N6JVFDjMFWQ",
-          "figure": ""
-        },
-        {
-          "creator": "Path of Evening",
-          "url": "https://www.youtube.com/watch?v=3hZmDkiFF2A",
-          "figure": ""
         },
         {
           "creator": "Cscoleslaw",
@@ -632,6 +621,24 @@
           "creator": "Yonjitsu",
           "url": "https://www.youtube.com/watch?v=SFl6C4XDnxk",
           "figure": "136 div for about 40 spent (40 maps); about 20 div/hour"
+        },
+        {
+          "creator": "ronarray",
+          "url": "https://www.youtube.com/watch?v=V5aldzG2DGE",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "Sheepishly",
+          "url": "https://www.youtube.com/watch?v=N6JVFDjMFWQ",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "Path of Evening",
+          "url": "https://www.youtube.com/watch?v=3hZmDkiFF2A",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -721,14 +728,15 @@
           "figure": "7 div/map for 2.3 spent (30 maps)"
         },
         {
-          "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy",
-          "figure": ""
-        },
-        {
           "creator": "Zorhaz",
           "url": "https://www.youtube.com/watch?v=xHqC00f7myM",
           "figure": "30-40 div/hour after tablets"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy",
+          "figure": "",
+          "shared": "guide"
         }
       ]
     },
@@ -847,34 +855,39 @@
           "figure": "30-60 div/hour claimed"
         },
         {
-          "creator": "ronarray",
-          "url": "https://www.youtube.com/watch?v=mj7NNNy13Y8",
-          "figure": ""
-        },
-        {
-          "creator": "Warlug",
-          "url": "https://www.youtube.com/watch?v=DQFTTmivoJA",
-          "figure": ""
-        },
-        {
-          "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/tierlists/endgame-farming-tier-list",
-          "figure": ""
-        },
-        {
-          "creator": "DEADRABB1T",
-          "url": "https://www.youtube.com/watch?v=fhqi5BogdzQ",
-          "figure": ""
-        },
-        {
           "creator": "KiraSaveTheWorld",
           "url": "https://www.youtube.com/watch?v=nfC3DPLiLkI",
           "figure": "1,000+ divines in a day claimed"
         },
         {
+          "creator": "ronarray",
+          "url": "https://www.youtube.com/watch?v=mj7NNNy13Y8",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "Warlug",
+          "url": "https://www.youtube.com/watch?v=DQFTTmivoJA",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://maxroll.gg/poe2/tierlists/endgame-farming-tier-list",
+          "figure": "",
+          "shared": "ranking"
+        },
+        {
+          "creator": "DEADRABB1T",
+          "url": "https://www.youtube.com/watch?v=fhqi5BogdzQ",
+          "figure": "",
+          "shared": "run"
+        },
+        {
           "creator": "Fubgun",
           "url": "https://www.youtube.com/watch?v=YeWhDxU3HnU",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -962,7 +975,7 @@
         {
           "creator": "ronarray",
           "url": "https://www.youtube.com/watch?v=fyya0-rJvsE",
-          "figure": ""
+          "figure": "About 96 chaos from one 13-14 chaos Breachstone"
         },
         {
           "creator": "Zilax",
@@ -975,11 +988,6 @@
           "figure": "20-30+ div/hour claimed"
         },
         {
-          "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/tierlists/endgame-farming-tier-list",
-          "figure": ""
-        },
-        {
           "creator": "MisoxShiru",
           "url": "https://www.youtube.com/watch?v=Euogs6ywvmw",
           "figure": "About 9.2 div/hour on top of Abyss (two tests of 38 maps)"
@@ -990,14 +998,22 @@
           "figure": "50-60 div/hour claimed"
         },
         {
+          "creator": "BawLoch",
+          "url": "https://maxroll.gg/poe2/tierlists/endgame-farming-tier-list",
+          "figure": "",
+          "shared": "ranking"
+        },
+        {
           "creator": "UncoveringExile",
           "url": "https://www.youtube.com/watch?v=aATq_arDAmU",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         },
         {
           "creator": "Cptn Garbage",
           "url": "https://maxroll.gg/poe2/resources/citadel-farming",
-          "figure": ""
+          "figure": "",
+          "shared": "guide"
         }
       ]
     },
@@ -1091,34 +1107,39 @@
           "figure": "30-40 div/hour claimed; one run shown at about 4"
         },
         {
-          "creator": "Master T",
-          "url": "https://www.youtube.com/watch?v=XrggPPkeynk",
-          "figure": ""
-        },
-        {
-          "creator": "EasyBabi",
-          "url": "https://www.youtube.com/watch?v=mlIvNCPw_9k",
-          "figure": ""
-        },
-        {
           "creator": "Fubgun",
           "url": "https://www.youtube.com/watch?v=dCZNnIn14Rk",
           "figure": "At least 126 div in 10 runs; about 5 runs an hour"
         },
         {
+          "creator": "Master T",
+          "url": "https://www.youtube.com/watch?v=XrggPPkeynk",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "EasyBabi",
+          "url": "https://www.youtube.com/watch?v=mlIvNCPw_9k",
+          "figure": "",
+          "shared": "run"
+        },
+        {
           "creator": "DEADRABB1T",
           "url": "https://www.youtube.com/watch?v=Cy7vtOpdEg4",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         },
         {
           "creator": "Milkybk",
           "url": "https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming",
-          "figure": ""
+          "figure": "",
+          "shared": "guide"
         },
         {
           "creator": "Scorpius",
           "url": "https://mobalytics.gg/poe-2/atlas-trees/all-mechanics-farming-strategy",
-          "figure": ""
+          "figure": "",
+          "shared": "setup"
         }
       ]
     },
@@ -1211,8 +1232,8 @@
         },
         {
           "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing",
-          "figure": ""
+          "url": "https://www.youtube.com/watch?v=nOypYQp6ZI8",
+          "figure": "Hundreds of divines over a few days claimed"
         },
         {
           "creator": "Fridgely",
@@ -1222,17 +1243,20 @@
         {
           "creator": "Sleepy Cat",
           "url": "https://www.youtube.com/watch?v=64jA4xlRR3Y",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         },
         {
           "creator": "787prada",
           "url": "https://www.youtube.com/watch?v=lW7n4QDpUx0",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         },
         {
           "creator": "Lazy Exile",
           "url": "https://www.youtube.com/watch?v=V01Iv5wOrss",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -1322,19 +1346,21 @@
           "figure": "100+ divines/day; one every 2-3 maps"
         },
         {
-          "creator": "Path of Evening",
-          "url": "https://www.youtube.com/watch?v=LRpEjyt25VY",
-          "figure": ""
-        },
-        {
           "creator": "Bedzy",
           "url": "https://www.youtube.com/watch?v=f2MmeXBpI2o",
           "figure": "About 128 divines from 50 maps for 24 spent"
         },
         {
+          "creator": "Path of Evening",
+          "url": "https://www.youtube.com/watch?v=LRpEjyt25VY",
+          "figure": "",
+          "shared": "run"
+        },
+        {
           "creator": "Scorpius",
           "url": "https://mobalytics.gg/poe-2/atlas-trees/all-mechanics-farming-strategy",
-          "figure": ""
+          "figure": "",
+          "shared": "setup"
         }
       ]
     },
@@ -1444,14 +1470,15 @@
           "figure": "About 131 divines from 50 maps for 10 spent"
         },
         {
-          "creator": "Medieval Marty",
-          "url": "https://www.youtube.com/watch?v=jrCXZg39s8k",
-          "figure": ""
-        },
-        {
           "creator": "Yangmal",
           "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8",
           "figure": "2-4 div/map; 40+ div/hour claimed"
+        },
+        {
+          "creator": "Medieval Marty",
+          "url": "https://www.youtube.com/watch?v=jrCXZg39s8k",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -1535,7 +1562,8 @@
         {
           "creator": "Zilax",
           "url": "https://www.youtube.com/watch?v=y2b46n4ZK1M",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -1601,14 +1629,15 @@
           "figure": "About 1.5 orbs and 1 raw divine/map claimed"
         },
         {
-          "creator": "ronarray",
-          "url": "https://www.youtube.com/watch?v=V5aldzG2DGE",
-          "figure": ""
-        },
-        {
           "creator": "Redviles",
           "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml",
-          "figure": ""
+          "figure": "1 orb per 2-3 maps"
+        },
+        {
+          "creator": "ronarray",
+          "url": "https://www.youtube.com/watch?v=V5aldzG2DGE",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -1711,8 +1740,8 @@
       "credits": [
         {
           "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/currency/delirium-boss-rush",
-          "figure": ""
+          "url": "https://www.youtube.com/watch?v=mIKmBpnE2-I",
+          "figure": "About 2 div/map profit for half a div spent"
         }
       ]
     },
@@ -1807,17 +1836,18 @@
         {
           "creator": "Retro Gaming",
           "url": "https://www.youtube.com/watch?v=L-w98HvdHNA",
-          "figure": ""
-        },
-        {
-          "creator": "ronarray",
-          "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ",
-          "figure": ""
+          "figure": "About 200 splinters and spare Simulacrums from under 40 maps"
         },
         {
           "creator": "BawLoch",
           "url": "https://www.youtube.com/watch?v=mIKmBpnE2-I",
           "figure": "About 2.5 div/map profit"
+        },
+        {
+          "creator": "ronarray",
+          "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -1991,7 +2021,8 @@
         {
           "creator": "BawLoch",
           "url": "https://maxroll.gg/poe2/tierlists/endgame-farming-tier-list",
-          "figure": ""
+          "figure": "",
+          "shared": "ranking"
         }
       ]
     },
@@ -2075,7 +2106,8 @@
         {
           "creator": "BawLoch",
           "url": "https://maxroll.gg/poe2/currency/abyssal-chest-farming",
-          "figure": ""
+          "figure": "",
+          "shared": "guide"
         }
       ]
     },
@@ -2237,12 +2269,14 @@
         {
           "creator": "BawLoch",
           "url": "https://maxroll.gg/poe2/currency/buried-strongbox-farming-strategy",
-          "figure": ""
+          "figure": "",
+          "shared": "guide"
         },
         {
           "creator": "Redviles",
           "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml",
-          "figure": ""
+          "figure": "",
+          "shared": "run"
         }
       ]
     }

@@ -13,6 +13,8 @@ import { parseCsvRows } from "./lib/csv.mjs";
 const TIERS = ["S", "A", "B", "C", "F"];
 const MASTER_TITLES = { Jado: "Jado's Spycraft", Doryani: "Doryani's Science", Hilda: "Hilda's Hunting" };
 const BASES = ["Full set", "Named picks", "Our reading", "Master only", "None named", "Not used"];
+// What a creator without a figure did share. Anything else, or no claim at all, is a setup source.
+const SHARED = { "Own results": "run", "Own footage": "run", Measured: "run", Ranking: "ranking", Guide: "guide" };
 
 const HEADERS = {
   meta: "key,value",
@@ -78,14 +80,21 @@ export function buildData(tables) {
       if (!value) throw new Error(`${id} is missing ${key}`);
     }
 
-    // One credit per creator: the claims that count, then anyone else whose setup is used.
+    // One credit per creator: the claims that count, then anyone else whose setup is used. The figure can
+    // come from any of the creator's claims on this strategy. Without one, the page says what they did share.
+    const claims = tables.claims.filter((claim) => claim.strategy_id === id);
+    const counted = claims.filter((claim) => claim.counts === "Y");
     const credits = [];
-    const credit = (sourceId, figure) => {
+    const credit = (sourceId) => {
       const { creator, url } = source(sourceId, id);
-      if (!credits.some((entry) => entry.creator === creator)) credits.push({ creator, url, figure });
+      if (credits.some((entry) => entry.creator === creator)) return;
+      const own = [...counted, ...claims].filter((claim) => source(claim.source, id).creator === creator);
+      const result = own.find((claim) => claim.figure);
+      credits.push(result
+        ? { creator, url: source(result.source, id).url, figure: result.figure }
+        : { creator, url, figure: "", shared: SHARED[own[0]?.evidence] ?? "setup" });
     };
-    const counted = tables.claims.filter((claim) => claim.strategy_id === id && claim.counts === "Y");
-    for (const claim of counted) credit(claim.source, claim.figure);
+    for (const claim of counted) credit(claim.source);
     if (["S", "A"].includes(row.proposed_tier) && credits.length < 2) throw new Error(`${id}: S and A need two creators`);
 
     const masterSetups = tables.masters.filter((entry) => entry.strategy_id === id).map((entry) => {
@@ -108,10 +117,9 @@ export function buildData(tables) {
     if (treeRow?.tree_url && !treeRow.tree_url.startsWith("https://")) throw new Error(`${id}: tree link must be https`);
 
     const guides = [setup.main_source, setup.second_source].filter(Boolean).map((sourceId) => source(sourceId, id));
-    for (const sourceId of [setup.main_source, setup.second_source]) if (sourceId) credit(sourceId, "");
-    for (const entry of masterSetups) if (entry.source && entry.basis !== "Our reading" && !credits.some((c) => c.creator === entry.source.creator)) {
-      credits.push({ creator: entry.source.creator, url: entry.source.url, figure: "" });
-    }
+    for (const sourceId of [setup.main_source, setup.second_source]) if (sourceId) credit(sourceId);
+    for (const entry of tables.masters) if (entry.strategy_id === id && entry.source && entry.basis !== "Our reading") credit(entry.source);
+    credits.sort((a, b) => !a.figure - !b.figure);
 
     return {
       id, name: row.name, tier: row.proposed_tier, stage: row.stage, confidence: row.confidence, difficulty, investment,

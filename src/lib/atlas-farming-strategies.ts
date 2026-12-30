@@ -46,7 +46,7 @@ interface Strategy {
   tablets: Tablet[];
   tree: { choices: string[]; url: string } | null;
   guides: Source[];
-  credits: { creator: string; url: string; figure: string }[];
+  credits: { creator: string; url: string; figure: string; shared?: string }[];
 }
 
 const STRATEGIES: Strategy[] = data.strategies;
@@ -66,6 +66,14 @@ const MASTER_EMBLEMS: Record<MasterName, string> = {
   Jado: `<path d="M5 4c0 5 2 7 5 8M27 4c0 5-2 7-5 8M10 12h12l-1 9-5 7-5-7z"/><path d="M12.5 17l2.5 1M19.5 17L17 18"/>`,
   Doryani: `<path d="M16 4l13 23H3z"/><path d="M9 20c4-5 10-5 14 0-4 4-10 4-14 0z"/><circle cx="16" cy="20" r="1.8"/>`,
   Hilda: `<path d="M9 4c12 3 16 12 14 24"/><path d="M9 4l14 24M5 27L24 8M24 8h-6M24 8v6"/>`,
+};
+
+// Shown under a creator whose sources give no figure for the farm.
+const NO_RESULTS: Record<string, string> = {
+  run: "No results shared",
+  ranking: "No results shared, ranking only",
+  guide: "No results shared, guide only",
+  setup: "No results shared, setup only",
 };
 
 const EXTERNAL = `target="_blank" rel="noopener"`;
@@ -144,7 +152,7 @@ function renderBody(s: Strategy): string {
   const linkRow = links.map((l) => `<a class="afs-linkchip" href="${esc(l.url)}" ${EXTERNAL}>${esc(l.label)}</a>`).join("");
   const text = (value: string) => `<p class="afs-text">${esc(value)}</p>`;
   const credits = s.credits
-    .map((c) => `<li><a href="${esc(c.url)}" ${EXTERNAL}>${esc(c.creator)}</a>${c.figure ? `<span>${esc(c.figure)}</span>` : ""}</li>`)
+    .map((c) => `<li><a href="${esc(c.url)}" ${EXTERNAL}>${esc(c.creator)}</a>${c.figure ? `<span>${esc(c.figure)}</span>` : `<span class="afs-credits__none">${NO_RESULTS[c.shared ?? "run"]}</span>`}</li>`)
     .join("");
 
   return (
@@ -274,7 +282,8 @@ ${TIER_ORDER.map((tier) => { const meta = TIER_META[tier]; return `#afs-root [da
 
 #afs-root .afs-credits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.5rem 1.5rem;font-size:.85rem;line-height:1.45;}
 #afs-root .afs-credits li{margin:0;display:flex;flex-direction:column;}
-#afs-root .afs-credits span{color:var(--muted);}
+#afs-root .afs-credits span{color:var(--text-soft);}
+#afs-root .afs-credits .afs-credits__none{color:var(--muted);font-style:italic;}
 #afs-root .afs-foot{margin:1rem 0 0;font-size:.85rem;line-height:1.55;color:var(--muted);max-width:75ch;}
 
 @media(max-width:860px){
@@ -350,7 +359,7 @@ const BODY =
   `<button type="button" class="ui-action afs-toolbtn" id="afs-collapse-all">Collapse all</button>` +
   `</div></div>` +
   `<div class="afs-list">${STRATEGIES.map(renderAccordionItem).join("")}</div>` +
-  `<p class="afs-foot">Checked ${checkedDate} on patch ${esc(data.patch)}, in ${esc(data.league)}. Prices move daily. S and A need at least two independent creators with 1.0 results, footage or rankings behind them. Figures marked as claimed come from the creator and weren't tracked.</p>`;
+  `<p class="afs-foot">Checked ${checkedDate} on patch ${esc(data.patch)}, in ${esc(data.league)}. Prices move daily. S and A need at least two independent creators with 1.0 results, footage or rankings behind them. Figures marked as claimed come from the creator and weren't tracked. "No results shared" means we found no figures from that creator for that farm.</p>`;
 
 export function generateAtlasFarmingStrategies(_attrs: Record<string, string>, nonce?: string): string {
   return `<div id="afs-root"><style${nonceAttr(nonce)}>${CSS}</style>${BODY}<script${nonceAttr(nonce)}>${JS}</script></div>`;

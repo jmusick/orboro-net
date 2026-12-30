@@ -41,6 +41,17 @@ test("a complete snapshot builds, with one credit per creator", () => {
   assert.deepEqual(farm.credits.map((credit) => credit.creator), ["Creator S1", "Creator S2"]);
 });
 
+test("a creator without a figure is labelled, and a figure in any of their claims is used", () => {
+  const claim = (source, evidence, figure, counts = "Y") => ({ strategy_id: "farm", source, evidence, figure, counts });
+  const sources = [...tables().sources, { id: "S3", creator: "Creator S1", type: "Video", url: "https://example.com/S3" }];
+  const claims = [claim("S2", "Ranking", ""), claim("S1", "Guide", ""), claim("S3", "Own results", "2 a map", "N")];
+  const [farm] = buildData(tables({ sources, claims })).strategies;
+  assert.deepEqual(farm.credits, [
+    { creator: "Creator S1", url: "https://example.com/S3", figure: "2 a map" },
+    { creator: "Creator S2", url: "https://example.com/S2", figure: "", shared: "ranking" },
+  ]);
+});
+
 test("the generator refuses data the page must not publish", () => {
   assert.throws(() => buildData(tables({ claims: tables().claims.slice(0, 1) })), /two creators/);
   assert.throws(() => buildData(tables(master({ pick_1: "Eastern Knowledge" }))), /no passive Eastern Knowledge/);
@@ -70,6 +81,8 @@ test("the page shows every strategy and lights exactly the chosen passives", () 
   for (const s of data.strategies) assert.equal(html.split(`id="afs-item-${s.id}"`).length, 2, s.id);
   const picks = data.strategies.flatMap((s) => s.masters).flatMap((setup) => setup.picks ?? []).length;
   assert.equal(html.match(/class="afs-node is-picked"/g).length, picks);
+  const missing = data.strategies.flatMap((s) => s.credits).filter((credit) => !credit.figure).length;
+  assert.equal(html.match(/class="afs-credits__none"/g).length, missing);
   assert.doesNotMatch(html, /undefined|\[object|0\.5 update/);
 });
 
