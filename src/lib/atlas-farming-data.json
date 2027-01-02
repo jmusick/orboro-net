@@ -1,7 +1,19 @@
 {
-  "patch": "1.0.1 hotfix 8",
-  "checkedAt": "2026-12-30",
+  "patch": "1.0.1 hotfix 9",
+  "checkedAt": "2027-01-01",
   "league": "Conquerors of Wraeclast, softcore trade",
+  "reviewSources": [
+    {
+      "creator": "BawLoch",
+      "type": "Video",
+      "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0"
+    },
+    {
+      "creator": "BawLoch",
+      "type": "Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1NT-riv0SG6HPI-1tVFPuuRV3hbSbWUqIO8VzeS5NFGs/edit?gid=667655542#gid=667655542"
+    }
+  ],
   "masters": {
     "Jado": {
       "title": "Jado's Spycraft",
@@ -172,8 +184,8 @@
       "confidence": "High",
       "difficulty": 3,
       "investment": 1,
-      "why": "Five creators name it a main or best farm. It needs only an alched T15 waystone, and logbooks cost about a twentieth of a divine. Perfect Flux sells for about 34 divines.",
-      "risk": "Income is streaky, and nobody has posted a tracked sample. Perfect Flux rose less than the market since Dec 26. Skip weak remnants.",
+      "why": "BawLoch highlights chest-focused Expedition as a league-start option. An alched T15 and an Expedition Logbook are enough to start. A logbook costs about 0.05 divine and Perfect Flux about 29 divines.",
+      "risk": "Income is streaky. The fully juiced Grand Expedition results apply to a different setup.",
       "waystone": "T15, alched",
       "where": "Ocean; pick Water, Grass or Mountain bonuses",
       "how": "Reveal ocean with logbooks. Open the currency chests, take remnants worth about a divine, and leave the rest. If a map offers nothing, set off one explosive and move on.",
@@ -261,12 +273,12 @@
       "confidence": "High",
       "difficulty": 5,
       "investment": 4,
-      "why": "Three creators back it. UncoveringExile claims 50 to 100 divines an hour in cities under 200% Delirium, and Fubgun showed more than 400 divines of raw currency.",
-      "risk": "Among the hardest content in the game, and it takes a lot of game knowledge. A weak build should run the starter version.",
+      "why": "BawLoch puts Grand Expedition among their top three farms. It produces Expedition tablets that City Expedition runners buy. Fubgun showed more than 400 divines in raw currency.",
+      "risk": "Expensive waystones and stacked remnants need a strong build. Check what premium tablets sell for before crafting them.",
       "waystone": "T15, corrupted to 8 modifiers",
-      "where": "Ocean; Desert or Forest bonuses",
-      "how": "Take the Opulent rune early and chain to your best remnant last, aiming for 7+ runes. Reroll with Liquid Verisium. Save logbooks with three rumours.",
-      "sell": "Raw currency, Perfect Flux",
+      "where": "Ocean Grand Expedition areas",
+      "how": "Take an Opulent rune early if it carries forward, then chain smaller remnants toward the strongest reward. Reroll with Liquid Verisium. Save logbooks with three rumours.",
+      "sell": "Raw currency, Perfect Flux, Expedition tablets",
       "masters": [
         {
           "label": "Recommended",
@@ -341,9 +353,9 @@
           "url": "https://www.youtube.com/watch?v=dhq32DLp5wM"
         },
         {
-          "creator": "Path of Evening",
+          "creator": "BawLoch",
           "type": "Video",
-          "url": "https://www.youtube.com/watch?v=UruLD2zed9c"
+          "url": "https://www.youtube.com/watch?v=dZs5KQBRPo4"
         }
       ],
       "credits": [
@@ -353,15 +365,103 @@
           "figure": "400+ divines raw shown; title says 1,000+"
         },
         {
-          "creator": "UncoveringExile",
-          "url": "https://www.youtube.com/watch?v=aATq_arDAmU",
-          "figure": "50-60, up to 100, div/hour claimed"
-        },
-        {
           "creator": "Path of Evening",
           "url": "https://www.youtube.com/watch?v=UruLD2zed9c",
           "figure": "",
           "shared": "run"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://www.youtube.com/watch?v=dZs5KQBRPo4",
+          "figure": "",
+          "shared": "setup"
+        }
+      ]
+    },
+    {
+      "id": "city-expedition",
+      "name": "City Expedition: Surpassing Remnants",
+      "tier": "S",
+      "stage": "High investment",
+      "confidence": "High",
+      "difficulty": 5,
+      "investment": 3,
+      "why": "BawLoch ranks regular Expedition in cities alongside Grand Expedition. Caliathlol claims about 300 divines a day. UncoveringExile also reports strong returns from a fogged city variant.",
+      "risk": "Four strong Expedition tablets and well-rolled waystones can be expensive. The reported returns depend on clear speed and setup, and the daily figure has no timed sample.",
+      "waystone": "T15, 8 modifiers, high monster rarity",
+      "where": "City maps with the extra tablet slot",
+      "how": "Allocate Gaining Traction. Link smaller remnants first so the bonuses reach the later ones. Start with an early Opulent rune when it lights up. Add 200% fog if your build and budget can handle it.",
+      "sell": "Raw currency, Perfect currency, tablets and valuable drops",
+      "masters": [
+        {
+          "label": "Recommended",
+          "master": "Doryani",
+          "picks": [
+            "Evolutionary Pressure",
+            "Disengaged Safeties",
+            "Improved Calibration",
+            "Careful Procurement"
+          ],
+          "basis": "Full set",
+          "source": {
+            "creator": "Caliathlol",
+            "type": "Video",
+            "url": "https://www.youtube.com/watch?v=XYmuikBLRuo"
+          },
+          "note": "Caliathlol describes all four effects in the City Expedition guide."
+        }
+      ],
+      "tablets": [
+        {
+          "label": "City setup",
+          "count": 4,
+          "name": "Expedition Tablet",
+          "required": [
+            "Surpassing chance for an additional Verisium Remnant"
+          ],
+          "extras": [
+            "Pack size",
+            "Item rarity",
+            "Monster effectiveness"
+          ]
+        }
+      ],
+      "tree": {
+        "choices": [
+          "Industrial Improvements: extra tablet in cities",
+          "Gaining Traction: later remnants gain monster rarity",
+          "Adaptive Biology and Mutating Monsters: scale rare monster modifiers"
+        ],
+        "url": "https://maxroll.gg/poe2/farming-strategy-planner/be8rno0e"
+      },
+      "guides": [
+        {
+          "creator": "Caliathlol",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=XYmuikBLRuo"
+        },
+        {
+          "creator": "BawLoch",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0"
+        }
+      ],
+      "credits": [
+        {
+          "creator": "Caliathlol",
+          "url": "https://www.youtube.com/watch?v=XYmuikBLRuo",
+          "figure": "Claimed about 300 divines per day"
+        },
+        {
+          "creator": "UncoveringExile",
+          "url": "https://www.youtube.com/watch?v=aATq_arDAmU",
+          "figure": "Claimed 60-100 divines per hour"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0",
+          "figure": "",
+          "shared": "ranking"
         }
       ]
     },
@@ -373,8 +473,8 @@
       "confidence": "Medium",
       "difficulty": 5,
       "investment": 4,
-      "why": "Every map in the Weylin Acropolis area has had 100% more monster effectiveness since Dec 26. Phalanx made 13 to 14 divines a map after costs, and Fubgun averaged 7 to 8 on Expedition over 100+ maps.",
-      "risk": "Very hard: bring a strong build and 100%+ item rarity. GGG hasn't said how long the zone lasts, and each map can be run only once.",
+      "why": "The Weylin Acropolis zone adds 100% more monster effectiveness. BawLoch recommends applying a strong currency setup there. Phalanx reported 13 to 14 divines per map after costs from City Expedition in the zone.",
+      "risk": "Most maps can be run only once. Early 200% fog Abyss runs varied widely, and rare-heavy setups require a strong build.",
       "waystone": "T15 with 40% monster effectiveness",
       "where": "Weylin Acropolis area, top left of the Arbiter",
       "how": "Reach the zone through castles your faction owns. Run your best farm there; Expedition has the best results. For more, open a Grand Mirror inside the zone and raise the fog to 200%.",
@@ -505,6 +605,346 @@
       ]
     },
     {
+      "id": "boss-fragment-rush",
+      "name": "Boss and fragment rush",
+      "tier": "S",
+      "stage": "League start",
+      "confidence": "High",
+      "difficulty": 2,
+      "investment": 1,
+      "why": "BawLoch puts Citadel and boss hunting in their top three. A Crisis Fragment set is about 10.6 divines and a Breachlord Sac about 6.8. MisoxShiru tracked about 9 divines an hour from the route on top of Abyss.",
+      "risk": "Fragment duplication varies. Hideouts are a bonus when they appear. Karnsocool's 50+ divines an hour is claimed and needs maps under 40 seconds.",
+      "waystone": "T15 with high waystone chance",
+      "where": "Travel toward citadels, halls and Breach Strongholds",
+      "how": "Use towers for vision. Carry an Audience with the King and a Breachstone to reveal their markers. Use high waystone drop chance on the actual waystone for eligible fragment duplication. Check player hideouts you find along the route.",
+      "sell": "Crisis Fragments, Breachlord Sac, Head of the King, Origin Spark",
+      "masters": [
+        {
+          "label": "Recommended",
+          "master": "Doryani",
+          "picks": [],
+          "basis": "Master only",
+          "source": {
+            "creator": "Redviles",
+            "type": "Data",
+            "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml"
+          },
+          "note": "Redviles recommends Doryani and does not name specific picks."
+        }
+      ],
+      "tablets": [
+        {
+          "label": "Mixed set, for income on the way",
+          "count": 1,
+          "name": "Abyss Tablet",
+          "required": [
+            "Increased chance of Abyssal Depths"
+          ],
+          "extras": []
+        },
+        {
+          "label": "Mixed set, for income on the way",
+          "count": 1,
+          "name": "Expedition Tablet",
+          "required": [
+            "Increased chance of Surpassing remnants"
+          ],
+          "extras": []
+        },
+        {
+          "label": "Mixed set, for income on the way",
+          "count": 1,
+          "name": "Delirium Tablet",
+          "required": [
+            "Increased chance of fracturing mirrors, to find Grand Mirrors"
+          ],
+          "extras": []
+        },
+        {
+          "label": "Simple set",
+          "count": 3,
+          "name": "Irradiated Tablet",
+          "required": [
+            "Increased waystone quantity",
+            "Increased monster effectiveness"
+          ],
+          "extras": []
+        }
+      ],
+      "tree": null,
+      "guides": [
+        {
+          "creator": "ronarray",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=fyya0-rJvsE"
+        },
+        {
+          "creator": "Cptn Garbage",
+          "type": "Guide",
+          "url": "https://maxroll.gg/poe2/resources/citadel-farming"
+        }
+      ],
+      "credits": [
+        {
+          "creator": "ronarray",
+          "url": "https://www.youtube.com/watch?v=fyya0-rJvsE",
+          "figure": "About 96 chaos from one 13-14 chaos Breachstone"
+        },
+        {
+          "creator": "Zilax",
+          "url": "https://www.youtube.com/watch?v=y2b46n4ZK1M",
+          "figure": "About 70 divines in 3 hours claimed"
+        },
+        {
+          "creator": "Redviles",
+          "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml",
+          "figure": "20-30+ div/hour claimed"
+        },
+        {
+          "creator": "MisoxShiru",
+          "url": "https://www.youtube.com/watch?v=Euogs6ywvmw",
+          "figure": "About 9.2 div/hour on top of Abyss (two tests of 38 maps)"
+        },
+        {
+          "creator": "Karnsocool",
+          "url": "https://www.youtube.com/watch?v=LKYGhron8Zk",
+          "figure": "50-60 div/hour claimed"
+        },
+        {
+          "creator": "UncoveringExile",
+          "url": "https://www.youtube.com/watch?v=aATq_arDAmU",
+          "figure": "",
+          "shared": "ranking"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0",
+          "figure": "",
+          "shared": "ranking"
+        },
+        {
+          "creator": "Cptn Garbage",
+          "url": "https://maxroll.gg/poe2/resources/citadel-farming",
+          "figure": "",
+          "shared": "guide"
+        }
+      ]
+    },
+    {
+      "id": "genesis-tree",
+      "name": "Breach Hiveblood and Wombgifts",
+      "tier": "S",
+      "stage": "Budget",
+      "confidence": "Medium",
+      "difficulty": 3,
+      "investment": 3,
+      "why": "BawLoch ranks Hiveblood S as a cheap travel-map farm and favors catalysts for steady sales. ImSidVicious estimated 2.4 divines per map after input costs over 50 maps. Yangmal reports 2 to 4 per map from selling Wombgifts.",
+      "risk": "ImSidVicious priced some loot before selling it. Check catalyst and Wombgift prices before choosing how to spend Hiveblood. Rare craft outcomes are volatile.",
+      "waystone": "T15-T16",
+      "where": "Breach zones. Breach Strongholds for Wombgifts.",
+      "how": "Use the Genesis Tree before the 100,000 Hiveblood cap. Compare catalyst prices with the currency branch, or sell high-level Wombgifts unopened.",
+      "sell": "Catalysts, raw currency, Breachlord Sac, Signet and Ornate Wombgifts",
+      "masters": [
+        {
+          "label": "Hiveblood",
+          "master": "Doryani",
+          "picks": [
+            "Volatile Connection",
+            "Stitch the Flesh"
+          ],
+          "basis": "Named picks",
+          "source": {
+            "creator": "ImSidVicious",
+            "type": "Video",
+            "url": "https://www.youtube.com/watch?v=yr2-RfaCeHw"
+          },
+          "note": "Stitch the Flesh only if you are dying. ImSidVicious switches to Jado for Hive Colonies but doesn't list the picks."
+        },
+        {
+          "label": "Selling wombgifts",
+          "master": "Doryani",
+          "picks": [
+            "Disengaged Safeties"
+          ],
+          "basis": "Named picks",
+          "source": {
+            "creator": "Yangmal",
+            "type": "Video",
+            "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8"
+          },
+          "note": "Yangmal calls it the only passive that matters: it helps wombgifts reach item level 82."
+        }
+      ],
+      "tablets": [
+        {
+          "label": "Hiveblood",
+          "count": 1,
+          "name": "Breach Tablet",
+          "required": [
+            "54%+ increased Hiveblood"
+          ],
+          "extras": []
+        },
+        {
+          "label": "Hiveblood",
+          "count": 2,
+          "name": "Breach Tablet",
+          "required": [
+            "54%+ increased Wombgifts"
+          ],
+          "extras": []
+        },
+        {
+          "label": "Selling wombgifts",
+          "count": 3,
+          "name": "Breach Tablet",
+          "required": [
+            "55% increased Wombgift quantity",
+            "25% chance of a higher level"
+          ],
+          "extras": []
+        }
+      ],
+      "tree": {
+        "choices": [
+          "Breeding Program: Signet, if you sell wombgifts",
+          "Use an extra Breachstone to add modifiers to every revealed map"
+        ],
+        "url": ""
+      },
+      "guides": [
+        {
+          "creator": "ImSidVicious",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=yr2-RfaCeHw"
+        },
+        {
+          "creator": "Yangmal",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8"
+        }
+      ],
+      "credits": [
+        {
+          "creator": "SaVeQ",
+          "url": "https://www.youtube.com/watch?v=vey9jK_x7FQ",
+          "figure": "300+ divines in a day claimed"
+        },
+        {
+          "creator": "ImSidVicious",
+          "url": "https://www.youtube.com/watch?v=yr2-RfaCeHw",
+          "figure": "About 131 divines from 50 maps for 10 spent"
+        },
+        {
+          "creator": "Yangmal",
+          "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8",
+          "figure": "2-4 div/map; 40+ div/hour claimed"
+        },
+        {
+          "creator": "Medieval Marty",
+          "url": "https://www.youtube.com/watch?v=jrCXZg39s8k",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0",
+          "figure": "",
+          "shared": "ranking"
+        }
+      ]
+    },
+    {
+      "id": "tablet-farming",
+      "name": "Tablet farming and crafting",
+      "tier": "S",
+      "stage": "Budget",
+      "confidence": "High",
+      "difficulty": 2,
+      "investment": 2,
+      "why": "BawLoch ranks this inexpensive travel farm S. Empyriangaming estimated 270 divines after inputs over 50 Ocean maps, including 126 divines in priced base tablets and the rest from other mapping loot.",
+      "risk": "Their sample used earlier prices and included Expedition and other loot. The Jan 1 prices for ordinary Delirium, Abyss and Ritual tablets were about 0.15 to 0.31 divine. Exact crafted rolls vary.",
+      "waystone": "T15 with 100%+ waystone chance and some effectiveness",
+      "where": "Ocean for Expedition tablets. Mountains for a more general mix.",
+      "how": "Use Irradiated tablets to add mechanics without using their matching tablets. Run the resulting encounters. Sell valuable bases or craft and sell well-rolled tablets.",
+      "sell": "Expedition, Ritual, Abyss and Irradiated tablets, waystones",
+      "masters": [
+        {
+          "label": "Recommended",
+          "master": "Jado",
+          "picks": [
+            "Partial Translations",
+            "Unexpected Missions",
+            "Unforeseen Threats",
+            "Keen Appraisal"
+          ],
+          "basis": "Full set",
+          "source": {
+            "creator": "BawLoch",
+            "type": "Guide",
+            "url": "https://maxroll.gg/poe2/currency/tablet-farming-strategy"
+          },
+          "note": "Partial Translations raises waystone quantity, which is what drops tablets."
+        }
+      ],
+      "tablets": [
+        {
+          "label": "Full setup",
+          "count": 3,
+          "name": "Irradiated Tablet",
+          "required": [
+            "30-40% increased waystone quantity",
+            "10-15% monster effectiveness"
+          ],
+          "extras": [
+            "1 additional random map modifier",
+            "More rare monsters",
+            "15%+ monster rarity",
+            "8%+ item rarity"
+          ]
+        }
+      ],
+      "tree": {
+        "choices": [
+          "Mountain Mastery: Tablets",
+          "Nemesis Rising: Effectiveness",
+          "The Journey Ahead: Effectiveness",
+          "Cultivate the Sea: Mountain"
+        ],
+        "url": "https://maxroll.gg/poe2/farming-strategy-planner/z9az1e07"
+      },
+      "guides": [
+        {
+          "creator": "BawLoch",
+          "type": "Guide",
+          "url": "https://maxroll.gg/poe2/currency/tablet-farming-strategy"
+        },
+        {
+          "creator": "Empyriangaming",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=s-6ak60nWYs"
+        }
+      ],
+      "credits": [
+        {
+          "creator": "BawLoch",
+          "url": "https://www.youtube.com/watch?v=QBpjmvO_3sw",
+          "figure": "Claimed 2-3 divines profit per map over 100+ maps"
+        },
+        {
+          "creator": "Empyriangaming",
+          "url": "https://www.youtube.com/watch?v=s-6ak60nWYs",
+          "figure": "50 maps, about 270 div after inputs, including 126 in priced tablets"
+        },
+        {
+          "creator": "Zilax",
+          "url": "https://www.youtube.com/watch?v=y2b46n4ZK1M",
+          "figure": "",
+          "shared": "run"
+        }
+      ]
+    },
+    {
       "id": "abyss-ulaman",
       "name": "Abyss with Ulaman",
       "tier": "A",
@@ -512,8 +952,8 @@
       "confidence": "High",
       "difficulty": 3,
       "investment": 2,
-      "why": "The best-tested farm on the list: ten creators, four with tracked samples. Those land between about 1.2 and 2.5 divines a map. Omen of Light is up 68% since Dec 26, to about 24 divines, and rare Abyss tablets are 29% cheaper.",
-      "risk": "Steady rather than spectacular. MisoxShiru's 150+ maps came to about 12 divines an hour, and MisoxShiru says Abyss alone can't match the top farms. Run it in cleansed areas or with a boss rush.",
+      "why": "BawLoch favors Ulaman for its coffers and recommends pairing it with Fracturing Orbs or rushing Depths. Our tracked samples range from about 1.2 to 2.5 divines a map. Omen of Light is about 20 divines.",
+      "risk": "Depths drive most valuable Abyss omen drops. Dry spells can last dozens of maps. Amanamu is an option if you want Kulemak's Invitation.",
       "waystone": "T15; 20%+ monster effectiveness or 30%+ monster rarity",
       "where": "Cleansed areas first; otherwise Desert, Forest or Grass",
       "how": "Choose Ulaman and the omen node. Clear every Depth fully. Let Ulaman rares clone before you kill them.",
@@ -650,8 +1090,8 @@
       "confidence": "High",
       "difficulty": 5,
       "investment": 5,
-      "why": "Redviles tracked 7 divines a map for 2.3 spent, over 30 maps. Liquid emotions and splinters come on top. Omen of Light is up 68% since Dec 26.",
-      "risk": "You need Grand Mirrors, 200% fog and a very strong build before it pays. Unforeseen Consequences costs 160% more than on Dec 26, and emotions fell by a third.",
+      "why": "BawLoch rates the Hilda setup A. Redviles tracked 7 divines a map for 2.3 spent across 30 maps. Unforeseen Consequences adds many pits while leaving the other slots for map modifiers and rares.",
+      "risk": "You need Grand Mirrors, 200% fog and a strong build. Unforeseen Consequences costs about 1.4 divines. Use four different tablets to get Hilda's city setup working.",
       "waystone": "T15; 55%+ monster rarity",
       "where": "City maps under 200% Delirium fog",
       "how": "Find Grand Mirrors with Delirium boss rush, spread the fog, then run Abyss as above.",
@@ -748,12 +1188,12 @@
       "confidence": "High",
       "difficulty": 3,
       "investment": 3,
-      "why": "Seven creators back it, now including Fubgun. Its five main omens sell for 7.4 to 9.7 divines each, up 70 to 95% since Dec 26 while the market rose about 35%. You choose your reward and need no item rarity. The closest call for S.",
-      "risk": "Still no tracked per-map sample, and Fubgun calls it a bit weaker than in 0.5. Head of the King costs 54% more than on Dec 26.",
-      "waystone": "T15, 6 modifiers, corrupted",
-      "where": "Any biome on a budget; city maps for a fourth tablet",
-      "how": "Apply Head of the King at Caer Tarth for a chain of Rite of the Nameless maps. Reroll for omens, defer what you can't afford, and keep about 1,000 tribute back.",
-      "sell": "Omens of Whittling, Annulment and Erasure; Audience with the King",
+      "why": "BawLoch rates the regular Omen farm A and the heavily invested city jackpot setup S. Omens pay while you wait for a belt. The main Omens are about 5.4 to 8 divines at the Jan 1 check.",
+      "risk": "BawLoch cites about 5 divines per map for the city setup. One 12-map Reddit result reported 7 divines in Omens against 14 in inputs. Choose your budget and treat a Mageblood as a jackpot.",
+      "waystone": "T15 with 6 modifiers",
+      "where": "Any biome for Omens. Cities for the jackpot setup.",
+      "how": "Apply Head of the King at Caer Tarth. Reroll for Omens, defer rewards you can't afford and plan the chain around favours and tribute. Use the costly city setup when you can afford dry stretches.",
+      "sell": "Omens, Audience with the King, rare belts",
       "masters": [
         {
           "label": "Recommended",
@@ -818,14 +1258,14 @@
           "extras": []
         },
         {
-          "label": "City map, add",
+          "label": "City jackpot, add",
           "count": 1,
           "name": "Ritual Tablet",
           "required": [
-            "Reroll favours 1-3 more times"
+            "Reroll favours additional times"
           ],
           "extras": [
-            "Increased chance of omens"
+            "Tribute gained or reduced reroll cost"
           ]
         }
       ],
@@ -838,14 +1278,14 @@
       },
       "guides": [
         {
+          "creator": "Fubgun",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=YeWhDxU3HnU"
+        },
+        {
           "creator": "ronarray",
           "type": "Video",
           "url": "https://www.youtube.com/watch?v=mj7NNNy13Y8"
-        },
-        {
-          "creator": "FGKorbyn21",
-          "type": "Video",
-          "url": "https://www.youtube.com/watch?v=F_ETkg22j1g"
         }
       ],
       "credits": [
@@ -892,132 +1332,6 @@
       ]
     },
     {
-      "id": "boss-fragment-rush",
-      "name": "Boss and fragment rush",
-      "tier": "A",
-      "stage": "League start",
-      "confidence": "High",
-      "difficulty": 2,
-      "investment": 1,
-      "why": "Seven creators back it, and it needs almost no Atlas tree. A set of Crisis Fragments sells for about 11 divines and a Breachlord Sac for 8.4. MisoxShiru tracked about 9 divines an hour from it as an add-on to Abyss.",
-      "risk": "Karnsocool's 50+ divines an hour needs maps under 40 seconds and is a claim. You must kill T15 bosses reliably, and several boss maps can be failed.",
-      "waystone": "T15 with high waystone chance, which scales Weathered Crisis Fragments",
-      "where": "Travel in one direction; take towers for vision",
-      "how": "Carry an Audience with the King and a Breachstone in your inventory so their markers appear. Rush citadels, Matriarch and Patriarch Halls, and Hive Colonies.",
-      "sell": "Crisis Fragments, Breachlord Sac, Head of the King, Origin Spark",
-      "masters": [
-        {
-          "label": "Recommended",
-          "master": "Doryani",
-          "picks": [],
-          "basis": "Master only",
-          "source": {
-            "creator": "Redviles",
-            "type": "Data",
-            "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml"
-          },
-          "note": "Redviles doesn't list passives. Tablets no longer affect fragment drops, so skip the ones that boost tablets."
-        }
-      ],
-      "tablets": [
-        {
-          "label": "Mixed set, for income on the way",
-          "count": 1,
-          "name": "Abyss Tablet",
-          "required": [
-            "Increased chance of Abyssal Depths"
-          ],
-          "extras": []
-        },
-        {
-          "label": "Mixed set, for income on the way",
-          "count": 1,
-          "name": "Expedition Tablet",
-          "required": [
-            "Increased chance of Surpassing remnants"
-          ],
-          "extras": []
-        },
-        {
-          "label": "Mixed set, for income on the way",
-          "count": 1,
-          "name": "Delirium Tablet",
-          "required": [
-            "Increased chance of fracturing mirrors, to find Grand Mirrors"
-          ],
-          "extras": []
-        },
-        {
-          "label": "Simple set",
-          "count": 3,
-          "name": "Irradiated Tablet",
-          "required": [
-            "Increased waystone quantity",
-            "Increased monster effectiveness"
-          ],
-          "extras": []
-        }
-      ],
-      "tree": null,
-      "guides": [
-        {
-          "creator": "ronarray",
-          "type": "Video",
-          "url": "https://www.youtube.com/watch?v=fyya0-rJvsE"
-        },
-        {
-          "creator": "Cptn Garbage",
-          "type": "Guide",
-          "url": "https://maxroll.gg/poe2/resources/citadel-farming"
-        }
-      ],
-      "credits": [
-        {
-          "creator": "ronarray",
-          "url": "https://www.youtube.com/watch?v=fyya0-rJvsE",
-          "figure": "About 96 chaos from one 13-14 chaos Breachstone"
-        },
-        {
-          "creator": "Zilax",
-          "url": "https://www.youtube.com/watch?v=y2b46n4ZK1M",
-          "figure": "About 70 divines in 3 hours claimed"
-        },
-        {
-          "creator": "Redviles",
-          "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml",
-          "figure": "20-30+ div/hour claimed"
-        },
-        {
-          "creator": "MisoxShiru",
-          "url": "https://www.youtube.com/watch?v=Euogs6ywvmw",
-          "figure": "About 9.2 div/hour on top of Abyss (two tests of 38 maps)"
-        },
-        {
-          "creator": "Karnsocool",
-          "url": "https://www.youtube.com/watch?v=LKYGhron8Zk",
-          "figure": "50-60 div/hour claimed"
-        },
-        {
-          "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/tierlists/endgame-farming-tier-list",
-          "figure": "",
-          "shared": "ranking"
-        },
-        {
-          "creator": "UncoveringExile",
-          "url": "https://www.youtube.com/watch?v=aATq_arDAmU",
-          "figure": "",
-          "shared": "run"
-        },
-        {
-          "creator": "Cptn Garbage",
-          "url": "https://maxroll.gg/poe2/resources/citadel-farming",
-          "figure": "",
-          "shared": "guide"
-        }
-      ]
-    },
-    {
       "id": "vaal-temple",
       "name": "Vaal Temple: Atziri runs and snake temples",
       "tier": "A",
@@ -1025,8 +1339,8 @@
       "confidence": "Medium",
       "difficulty": 3,
       "investment": 2,
-      "why": "Fubgun measured ten full snake-temple runs: at least 126 divines, at about five runs an hour. For less setup, DEADRABB1T, Master T and EasyBabi rush Atziri, whose Communion sells for about 265 divines.",
-      "risk": "A snake temple takes 25 to 30 hours to build, earning about 15 to 20 divines an hour meanwhile. Fubgun advises it only if you enjoy it. How often Communion drops is unknown.",
+      "why": "BawLoch ranks built snake temples A and Atziri rush B. Fubgun measured at least 126 divines over ten full snake runs. Atziri rush starts sooner and her Communion was about 234 divines at the Jan 1 check.",
+      "risk": "A snake takes 25 to 30 hours to build. Atziri rush has variable rewards and Communion's drop rate remains unknown.",
       "waystone": "T15-T16",
       "where": "City biomes, or anywhere while travelling",
       "how": "Atziri run: build one straight path to Atziri with throwaway rooms on both sides, then alternate the Architect and Atziri. Snake temple: grow one long chain of rooms over 25-30 hours, then rush maps for crystals and run it about five times an hour.",
@@ -1151,12 +1465,12 @@
       "confidence": "Medium",
       "difficulty": 3,
       "investment": 2,
-      "why": "Six creators back it, two with guides made after 1.0.1. The Second and Third Signets sell for 3.9 and 3.4 divines, and Pale Sovereign's Demand is up 44% since Dec 26.",
-      "risk": "The First Signet lost 65% in four days, so don't repeat Rathmire's castle for it. Both tracked runs predate the T15 battle rule. Don't spend signets on Sevira: Fridgely lost 100+ divines over 50 kills.",
-      "waystone": "T15, 6 modifiers. Since 1.0.1, battles must also be T15+ to beckon a Warlord.",
-      "where": "The three starting castles",
-      "how": "Finish the league story. Farm supplies in normal maps, then win battles, beckon a Warlord and rush its castle. To choose the Warlord, open all three castles and leave the two you don't want unfinished. Favour Lazarin and Morukoa, whose signets hold their price.",
-      "sell": "Sevira's Second and Third Signets; Pale Sovereign's Demand",
+      "why": "BawLoch rates low-power castle rushing A. The Second and Third Signets rose to about 5.2 and 4.6 divines, and Pale Sovereign's Demand is about 45.",
+      "risk": "T15+ is required to beckon Warlords. BawLoch tested several Masters and found burning-sword nodes could still fail to offer a Warlord. Hotfix 9 also reduced Execratus Poleaxe revives.",
+      "waystone": "T15+ battles required to beckon a Warlord",
+      "where": "Castles owned by your faction",
+      "how": "Finish the league story, gather supplies and keep army power low enough to win quickly. Teleport to castles controlled by your faction. Run available Warlords and sell signets.",
+      "sell": "Sevira's Second and Third Signets, Pale Sovereign's Demand",
       "masters": [
         {
           "label": "Recommended",
@@ -1268,8 +1582,8 @@
       "confidence": "Medium",
       "difficulty": 4,
       "investment": 4,
-      "why": "Bedzy tracked 50 maps with some Delirium: about 128 divines of loot for 24 spent, or 2 a map after costs. Allie reports 100+ divines a day. Rare Breach tablets are 61% cheaper than on Dec 26.",
-      "risk": "Needs fast clear, and the 200% Delirium maps in Bedzy's sample are hard. BawLoch still rates it B.",
+      "why": "Bedzy tracked about 128 divines of loot for 24 spent over 50 maps with some Delirium. Allie reports 100+ divines a day. Rare Breach tablets remain relatively cheap.",
+      "risk": "BawLoch rates raw-loot Breach B and favors using Breach for Hiveblood or gold. Bedzy's tracked results support our A when you can clear it quickly.",
       "waystone": "T15; 40%+ combined monster rarity and effectiveness",
       "where": "Breach zones and cities",
       "how": "Stabilise every breach and kill the rares in the middle. Swap one Breach tablet for Delirium until a Grand Mirror appears, then spread the fog and swap back. Spend Hiveblood on catalysts.",
@@ -1365,205 +1679,55 @@
       ]
     },
     {
-      "id": "genesis-tree",
-      "name": "Breach Hiveblood and Wombgifts",
+      "id": "trial-of-chaos-30",
+      "name": "Trial of Chaos: 30 rounds",
       "tier": "A",
-      "stage": "Budget",
+      "stage": "League start",
       "confidence": "Medium",
       "difficulty": 3,
-      "investment": 3,
-      "why": "ImSidVicious tracked 2.4 divines a map after costs over 50 maps. Yangmal now reports 2 to 4 a map from selling wombgifts in Breach Strongholds. Its tablets are cheap.",
-      "risk": "ImSidVicious priced the loot rather than selling it, and Yangmal doubts wombgift prices will last. Take the currency or catalyst branch: Elucidous lost money trying for Absent amulets.",
-      "waystone": "T15-T16",
-      "where": "Breach zones; Breach Strongholds for wombgifts",
-      "how": "Clear Breach zones to the Hive Colony, then spend Hiveblood before the 100,000 cap. Take the currency branch, or catalysts if they sell. Or skip the tree and sell high-level wombgifts.",
-      "sell": "Raw divines and chaos, Breachlord Sac, Signet and Ornate Wombgifts, catalysts",
+      "investment": 1,
+      "why": "Gooseferatu003 tracked about 16 divines an hour over ten full clears. Two Reddit players independently reported repeatable payouts. No Atlas or tablets are needed.",
+      "risk": "BawLoch ranks 30 rounds B and flags weaker fragment sales. The 30-round A applies if you can reliably handle late modifiers and is based on low input costs and the logged sample.",
+      "waystone": "Inscribed Ultimatum, level 75 or higher",
+      "where": "Trial of Chaos",
+      "how": "Run all 30 rounds. Take harder modifiers you can survive to stack the reward multiplier, and use the late currency wagers. The tracked runs took about 30 minutes each.",
+      "sell": "Raw currency, Theses and Soul Cores, boss fragments",
       "masters": [
         {
-          "label": "Hiveblood",
-          "master": "Doryani",
-          "picks": [
-            "Volatile Connection",
-            "Stitch the Flesh"
-          ],
-          "basis": "Named picks",
-          "source": {
-            "creator": "ImSidVicious",
-            "type": "Video",
-            "url": "https://www.youtube.com/watch?v=yr2-RfaCeHw"
-          },
-          "note": "Stitch the Flesh only if you are dying. ImSidVicious switches to Jado for Hive Colonies but doesn't list the picks."
-        },
-        {
-          "label": "Selling wombgifts",
-          "master": "Doryani",
-          "picks": [
-            "Disengaged Safeties"
-          ],
-          "basis": "Named picks",
-          "source": {
-            "creator": "Yangmal",
-            "type": "Video",
-            "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8"
-          },
-          "note": "Yangmal calls it the only passive that matters: it helps wombgifts reach item level 82."
+          "label": "Not used",
+          "basis": "Not used",
+          "note": "Trials take place outside the Atlas."
         }
       ],
-      "tablets": [
-        {
-          "label": "Hiveblood",
-          "count": 1,
-          "name": "Breach Tablet",
-          "required": [
-            "54%+ increased Hiveblood"
-          ],
-          "extras": []
-        },
-        {
-          "label": "Hiveblood",
-          "count": 2,
-          "name": "Breach Tablet",
-          "required": [
-            "54%+ increased Wombgifts"
-          ],
-          "extras": []
-        },
-        {
-          "label": "Selling wombgifts",
-          "count": 3,
-          "name": "Breach Tablet",
-          "required": [
-            "55% increased Wombgift quantity",
-            "25% chance of a higher level"
-          ],
-          "extras": []
-        }
-      ],
-      "tree": {
-        "choices": [
-          "Breeding Program: Signet, if you sell wombgifts",
-          "Use an extra Breachstone to add modifiers to every revealed map"
-        ],
-        "url": ""
-      },
+      "tablets": [],
+      "tree": null,
       "guides": [
         {
-          "creator": "ImSidVicious",
+          "creator": "Gooseferatu003",
           "type": "Video",
-          "url": "https://www.youtube.com/watch?v=yr2-RfaCeHw"
+          "url": "https://www.youtube.com/watch?v=VPDJU6fJ8DM"
         },
         {
-          "creator": "Yangmal",
-          "type": "Video",
-          "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8"
+          "creator": "Appropriate-Back3882",
+          "type": "Reddit post",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yqjphk/nobody_talking_about_trial_of_chaos_farming/"
         }
       ],
       "credits": [
         {
-          "creator": "SaVeQ",
-          "url": "https://www.youtube.com/watch?v=vey9jK_x7FQ",
-          "figure": "300+ divines in a day claimed"
+          "creator": "Gooseferatu003",
+          "url": "https://www.youtube.com/watch?v=VPDJU6fJ8DM",
+          "figure": "About 80 div in 10 runs of 30 rounds, 5 hours"
         },
         {
-          "creator": "ImSidVicious",
-          "url": "https://www.youtube.com/watch?v=yr2-RfaCeHw",
-          "figure": "About 131 divines from 50 maps for 10 spent"
+          "creator": "Appropriate-Back3882",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yqjphk/nobody_talking_about_trial_of_chaos_farming/",
+          "figure": "Claimed 5-10 div per 30-round run in about 30 minutes"
         },
         {
-          "creator": "Yangmal",
-          "url": "https://www.youtube.com/watch?v=UZJXqnL0Sr8",
-          "figure": "2-4 div/map; 40+ div/hour claimed"
-        },
-        {
-          "creator": "Medieval Marty",
-          "url": "https://www.youtube.com/watch?v=jrCXZg39s8k",
-          "figure": "",
-          "shared": "run"
-        }
-      ]
-    },
-    {
-      "id": "tablet-farming",
-      "name": "Tablet farming and crafting",
-      "tier": "B",
-      "stage": "Budget",
-      "confidence": "Medium",
-      "difficulty": 2,
-      "investment": 2,
-      "why": "Normal tablets still sell for 0.1 to 0.3 divines each. BawLoch reported 2 to 3 divines profit a map on Dec 19, at higher prices.",
-      "risk": "Rare tablets are flooding the market: Irradiated, Ritual and Delirium lost 71 to 78% in four days, and Abyss 29%. It returns to A if they recover.",
-      "waystone": "T15; 100%+ waystone chance, 29%+ effectiveness and some monster rarity",
-      "where": "Mountain or Ocean maps; Abyssal Ravines and Breach Strongholds also work",
-      "how": "Aim for 100%+ item rarity on your character. Craft the tablets you drop, sell the good ones and reforge the bad ones three to one.",
-      "sell": "Ritual, Abyss and Irradiated tablets",
-      "masters": [
-        {
-          "label": "Recommended",
-          "master": "Jado",
-          "picks": [
-            "Partial Translations",
-            "Unexpected Missions",
-            "Unforeseen Threats",
-            "Keen Appraisal"
-          ],
-          "basis": "Full set",
-          "source": {
-            "creator": "BawLoch",
-            "type": "Guide",
-            "url": "https://maxroll.gg/poe2/currency/tablet-farming-strategy"
-          },
-          "note": "Partial Translations raises waystone quantity, which is what drops tablets."
-        }
-      ],
-      "tablets": [
-        {
-          "label": "Full setup",
-          "count": 3,
-          "name": "Irradiated Tablet",
-          "required": [
-            "30-40% increased waystone quantity",
-            "10-15% monster effectiveness"
-          ],
-          "extras": [
-            "1 additional random map modifier",
-            "More rare monsters",
-            "15%+ monster rarity",
-            "8%+ item rarity"
-          ]
-        }
-      ],
-      "tree": {
-        "choices": [
-          "Mountain Mastery: Tablets",
-          "Nemesis Rising: Effectiveness",
-          "The Journey Ahead: Effectiveness",
-          "Cultivate the Sea: Mountain"
-        ],
-        "url": "https://maxroll.gg/poe2/farming-strategy-planner/z9az1e07"
-      },
-      "guides": [
-        {
-          "creator": "BawLoch",
-          "type": "Guide",
-          "url": "https://maxroll.gg/poe2/currency/tablet-farming-strategy"
-        },
-        {
-          "creator": "BawLoch",
-          "type": "Video",
-          "url": "https://www.youtube.com/watch?v=QBpjmvO_3sw"
-        }
-      ],
-      "credits": [
-        {
-          "creator": "BawLoch",
-          "url": "https://www.youtube.com/watch?v=QBpjmvO_3sw",
-          "figure": "2-3 divines profit/map over 100+ maps"
-        },
-        {
-          "creator": "Zilax",
-          "url": "https://www.youtube.com/watch?v=y2b46n4ZK1M",
-          "figure": "",
-          "shared": "run"
+          "creator": "SaltEngineer455",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1ysxhwa/30_rounds_ultimatums_are_juicy/",
+          "figure": "Claimed 4-5 div on dry runs and about 20 div on one lucky run"
         }
       ]
     },
@@ -1575,8 +1739,8 @@
       "confidence": "Medium",
       "difficulty": 3,
       "investment": 2,
-      "why": "Fracturing Orbs sell for about 3.7 divines, up 39% since Dec 26, and any mechanic works in cleansed areas.",
-      "risk": "The tracked rates are one orb every two to four maps, far below SeppyPoE's 1.5 a map. Best used as a bonus on Abyss.",
+      "why": "BawLoch rates the combined Cleansed Abyss farm A. Fracturing Orbs sell for about 3.55 divines and the shared rare monster setup works well with Depths.",
+      "risk": "Tracked rates are closer to one Orb every two to four maps. Our B grades the Orbs as an add-on and leaves the combined Abyss farm at A.",
       "waystone": "T15-T16 (4-5 chaos each)",
       "where": "Cleansed areas only",
       "how": "Destroy a Corrupted Nexus to cleanse the maps around it, then full-clear them.",
@@ -1649,8 +1813,8 @@
       "confidence": "Medium",
       "difficulty": 2,
       "investment": 2,
-      "why": "BawLoch made about 2 divines profit a map for half a divine spent. It is also the standard way to find Grand Mirrors and cities for 200% Delirium farms.",
-      "risk": "Only BawLoch gives results for it. Their new sheet rates it A, but it needs a second creator.",
+      "why": "BawLoch rates boss rushing A for its Grand Mirror setup value and reports about 2 divines profit per map in their December test. It helps prepare cities for other farms.",
+      "risk": "Much of the splinter payout depends on Delirium bosses appearing. We have no second comparable net result for the dedicated route.",
       "waystone": "T15; 67%+ monster rarity",
       "where": "Any direction, looking for cities",
       "how": "Rush each boss through the fog and collect mirror shards on the way. Don't let the fog run out. Save Grand Mirrors for city clusters.",
@@ -1747,18 +1911,18 @@
     },
     {
       "id": "delirium-loot",
-      "name": "Delirium splinters and mirror shards",
+      "name": "Delirium mirror shards",
       "tier": "B",
       "stage": "Budget",
       "confidence": "Medium",
       "difficulty": 4,
       "investment": 2,
-      "why": "Four creators now farm it, and it no longer needs 200% Delirium. BawLoch made about 2.5 divines profit a map from mirror shards in cities. A Simulacrum sells for about 12.6 divines.",
-      "risk": "Only BawLoch gives income per map. Liquid Isolation and Suffering fell by a third since Dec 26. Sell Simulacrums rather than run them: Anvil turned 208 divines of them into 115.",
+      "why": "BawLoch rates mirror shards B and favors them for general drops. Their city version reported about 2.5 divines profit per map without needing 200% fog.",
+      "risk": "Their result is an estimate. Emotions and incidental splinters supplement raw loot, and dedicated splinter farming has its own C entry.",
       "waystone": "T15; 45-67%+ monster rarity",
       "where": "City maps first; any map works",
-      "how": "Run through the mirror and hit every shard on the way; full clears aren't worth the time. Keep any Grand Mirror for a city cluster. Judge it over 20+ maps, because splinters swing a lot.",
-      "sell": "Simulacrums, Concentrated Liquid Isolation, Raven's Reflection",
+      "how": "Run through the mirror and hit every shard on the way. Keep any Grand Mirror for a city cluster. Sell splinters as they accumulate alongside the shard loot.",
+      "sell": "Liquid emotions, Raven's Reflection, incidental Simulacrums",
       "masters": [
         {
           "label": "Recommended",
@@ -1769,45 +1933,22 @@
             "Unforeseen Threats",
             "Keen Appraisal"
           ],
-          "basis": "Full set",
+          "basis": "Our reading",
           "source": {
             "creator": "ronarray",
             "type": "Video",
             "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ"
           },
-          "note": "ronarray sees little benefit from Doryani here."
+          "note": "These are ronarray's Delirium picks. No separate set was confirmed for mirror shards."
         }
       ],
       "tablets": [
         {
-          "label": "Budget",
-          "count": 2,
-          "name": "Delirium Tablet",
-          "required": [
-            "About 25% more likely unique bosses"
-          ],
-          "extras": [
-            "Increased monster rarity"
-          ]
-        },
-        {
-          "label": "Budget",
-          "count": 1,
-          "name": "Delirium Tablet",
-          "required": [
-            "Increased Delirium pack size"
-          ],
-          "extras": [
-            "Increased monster rarity"
-          ]
-        },
-        {
-          "label": "Full setup",
+          "label": "Mirror-shard setup",
           "count": 3,
           "name": "Delirium Tablet",
           "required": [
-            "Increased mirror shards, or unique bosses more likely",
-            "Larger stacks of Simulacrum Splinters"
+            "Increased mirror shards or higher chance of unique bosses"
           ],
           "extras": [
             "Increased monster rarity"
@@ -1816,11 +1957,6 @@
       ],
       "tree": null,
       "guides": [
-        {
-          "creator": "ronarray",
-          "type": "Video",
-          "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ"
-        },
         {
           "creator": "BawLoch",
           "type": "Video",
@@ -1829,57 +1965,36 @@
       ],
       "credits": [
         {
-          "creator": "INEDEVKA",
-          "url": "https://www.youtube.com/watch?v=34dcGCxevR4",
-          "figure": "A Mageblood in two days claimed"
-        },
-        {
-          "creator": "Retro Gaming",
-          "url": "https://www.youtube.com/watch?v=L-w98HvdHNA",
-          "figure": "About 200 splinters and spare Simulacrums from under 40 maps"
-        },
-        {
           "creator": "BawLoch",
           "url": "https://www.youtube.com/watch?v=mIKmBpnE2-I",
-          "figure": "About 2.5 div/map profit"
-        },
-        {
-          "creator": "ronarray",
-          "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ",
-          "figure": "",
-          "shared": "run"
+          "figure": "About 2.5 div/map profit, claimed"
         }
       ]
     },
     {
       "id": "trial-of-chaos",
-      "name": "Trial of Chaos",
+      "name": "Trial of Chaos: 10 or 20 rounds",
       "tier": "B",
       "stage": "League start",
-      "confidence": "Medium",
+      "confidence": "Low",
       "difficulty": 2,
       "investment": 1,
-      "why": "The pick for a weak build: it needs no Atlas and costs almost nothing. Gooseferatu003 tracked ten 30-round runs at about 16 divines an hour. Guatelitzi's Thesis is up 53% since Dec 26, to about 116 divines.",
-      "risk": "Steady but slower than the A farms. The big Theses are rare, and failing a run loses the loot.",
+      "why": "A low-cost way to collect currency and Soul Cores without an Atlas setup. Bank rewards after 10 or 20 rounds if you cannot reliably finish 30.",
+      "risk": "We have no tracked hourly rate for shorter clears. Banking early gives up the later currency wagers.",
       "waystone": "Inscribed Ultimatum, level 75 or higher",
       "where": "Trial of Chaos",
-      "how": "Run 10, 20 or 30 rounds. Thirty took about 30 minutes and adds two currency wagers. Bank the loot when the modifiers turn bad.",
-      "sell": "Raw currency, Theses and Soul Cores, boss fragments",
+      "how": "Bank the loot after 10 or 20 rounds if the later modifiers are too dangerous for your build.",
+      "sell": "Raw currency, Soul Cores, boss fragments",
       "masters": [
         {
           "label": "Not used",
           "basis": "Not used",
-          "note": "Trials aren't maps, so Atlas Masters don't apply."
+          "note": "Trials take place outside the Atlas."
         }
       ],
       "tablets": [],
       "tree": null,
       "guides": [
-        {
-          "creator": "Gooseferatu003",
-          "type": "Video",
-          "url": "https://www.youtube.com/watch?v=VPDJU6fJ8DM"
-        },
         {
           "creator": "TheMidTierGamer",
           "type": "Video",
@@ -1890,12 +2005,8 @@
         {
           "creator": "TheMidTierGamer",
           "url": "https://www.youtube.com/watch?v=1PlOiza5tNg",
-          "figure": "About 90 divines in two long days"
-        },
-        {
-          "creator": "Gooseferatu003",
-          "url": "https://www.youtube.com/watch?v=VPDJU6fJ8DM",
-          "figure": "About 80 div in 10 runs of 30 rounds, 5 hours"
+          "figure": "",
+          "shared": "guide"
         }
       ]
     },
@@ -1907,12 +2018,12 @@
       "confidence": "Medium",
       "difficulty": 4,
       "investment": 3,
-      "why": "The best tracked gold: 250,000 to 350,000 a map. Useful for castle armies and Genesis Tree crafting.",
-      "risk": "Gold can't be traded. rank1gear sells places in full-party gold maps, but that needs a build worth several mirrors.",
-      "waystone": "T15; 30%+ monster effectiveness",
+      "why": "BawLoch ranks it A and claims about 500,000 gold per map in their setup. Their earlier test logged 250,000 to 350,000. Gold is useful for castle armies and Genesis Tree crafting.",
+      "risk": "Gold can't be traded directly. This list grades the farm's currency value separately from its utility.",
+      "waystone": "T15 with 30%+ monster effectiveness",
       "where": "Water biomes",
-      "how": "Wear gold-find gear to reach 400,000-600,000 a map.",
-      "sell": "Gold (not tradeable)",
+      "how": "Stabilise Breaches and kill the rares. Gold-find gear and monster effectiveness help scale the yield.",
+      "sell": "Gold for armies and crafting, incidental Hiveblood",
       "masters": [
         {
           "label": "Recommended",
@@ -1972,6 +2083,11 @@
           "creator": "BawLoch",
           "type": "Guide",
           "url": "https://maxroll.gg/poe2/currency/gold-farming-strategy"
+        },
+        {
+          "creator": "BawLoch",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0"
         }
       ],
       "credits": [
@@ -1995,8 +2111,8 @@
       "confidence": "Low",
       "difficulty": 4,
       "investment": 2,
-      "why": "BawLoch rates it A, and it needs no maps or tablets.",
-      "risk": "No 1.0 income figures found in three checks. Damage to Ward now costs Honour, and Divine Exile rates it C.",
+      "why": "BawLoch's reference sheet puts it at A. It needs no maps or tablets. Look for valuable relics and Zarokh drops.",
+      "risk": "We still lack a tracked 1.0 income figure. Damage to Ward costs Honour and prized relic drops can be rare.",
       "waystone": "Djinn Barya, level 75 or higher",
       "where": "Trial of the Sekhemas",
       "how": "Build relics to 75% Honour Resistance before you farm it. Avoid Ward-based builds.",
@@ -2029,17 +2145,17 @@
     {
       "id": "abyssal-chests",
       "name": "Abyssal chests",
-      "tier": "C",
+      "tier": "B",
       "stage": "Budget",
       "confidence": "Medium",
       "difficulty": 2,
       "investment": 2,
-      "why": "Cheap, easy and relaxed.",
-      "risk": "BawLoch now rates it C. Ulaman Abyss uses the same mechanic for more.",
-      "waystone": "T15",
+      "why": "BawLoch raises Ulaman coffer farming to B as an inexpensive source of raw and Perfect currency. It suits a build that can clear T15s without investing in the full Depths setup.",
+      "risk": "There is no chest-only profit sample. Other Ulaman strategies also open coffers and can earn extra from Depths.",
+      "waystone": "T15 with six modifiers",
       "where": "Water and Ocean biomes",
-      "how": "Clear the abyss and open every chest. Choose Ulaman for currency chests.",
-      "sell": "Raw currency",
+      "how": "Choose Ulaman and open the coffers after closing pits. Run this as a low-investment option while you build toward the Depths farm.",
+      "sell": "Raw and Perfect currency",
       "masters": [
         {
           "label": "Recommended",
@@ -2100,14 +2216,214 @@
           "creator": "BawLoch",
           "type": "Guide",
           "url": "https://maxroll.gg/poe2/currency/abyssal-chest-farming"
+        },
+        {
+          "creator": "Fubgun",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=E1Lhf0nt9Bw&t=3s"
         }
       ],
       "credits": [
         {
           "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/currency/abyssal-chest-farming",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0",
+          "figure": "",
+          "shared": "ranking"
+        },
+        {
+          "creator": "Fubgun",
+          "url": "https://www.youtube.com/watch?v=E1Lhf0nt9Bw&t=3s",
           "figure": "",
           "shared": "guide"
+        }
+      ]
+    },
+    {
+      "id": "bat-idols",
+      "name": "Hunting Grounds: Bat Idols",
+      "tier": "B",
+      "stage": "Situational",
+      "confidence": "Medium",
+      "difficulty": 4,
+      "investment": 2,
+      "why": "BawLoch highlights the limited Bloodbound Feeder maps. KingPinUwU showed five Bat Idols in one completed map. A Bat Idol was about 7.4 divines on Jan 1.",
+      "risk": "You may get few eligible maps and the idol price moves quickly. A tablet specifically rolled for the Feeder can cost a lot more than an ordinary Anoint in Blood.",
+      "waystone": "T15 with rare monsters and monster rarity",
+      "where": "Hunting Grounds with Bloodbound Feeder near friendly castles",
+      "how": "Follow the Feeder and let it empower rares and uniques before killing them. Spawn extra rares from strongboxes. Check the price of Anoint in Blood with the specific Feeder modifier before buying it to run ordinary maps.",
+      "sell": "Bat Idols",
+      "masters": [
+        {
+          "label": "Budget",
+          "master": "Doryani",
+          "picks": [],
+          "basis": "Master only",
+          "source": {
+            "creator": "BawLoch",
+            "type": "Sheet",
+            "url": "https://docs.google.com/spreadsheets/d/1NT-riv0SG6HPI-1tVFPuuRV3hbSbWUqIO8VzeS5NFGs/edit?gid=667655542#gid=667655542"
+          },
+          "note": "BawLoch names Doryani for the Hunting Ground version."
+        }
+      ],
+      "tablets": [
+        {
+          "label": "Regular boxes",
+          "count": 3,
+          "name": "Overseer Tablet",
+          "required": [
+            "Additional strongboxes"
+          ],
+          "extras": [
+            "More rare monsters"
+          ]
+        },
+        {
+          "label": "Buried boxes",
+          "count": 3,
+          "name": "Expedition Tablet",
+          "required": [
+            "Additional buried strongboxes"
+          ],
+          "extras": [
+            "More rare monsters"
+          ]
+        }
+      ],
+      "tree": null,
+      "guides": [
+        {
+          "creator": "BawLoch",
+          "type": "Guide",
+          "url": "https://maxroll.gg/poe2/currency/bat-idol-farming"
+        },
+        {
+          "creator": "KingPinUwU",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=XHYVFaoSioY"
+        }
+      ],
+      "credits": [
+        {
+          "creator": "KingPinUwU",
+          "url": "https://www.youtube.com/watch?v=XHYVFaoSioY",
+          "figure": "Five Bat Idols in one completed showcase map"
+        },
+        {
+          "creator": "BawLoch",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0",
+          "figure": "",
+          "shared": "ranking"
+        }
+      ]
+    },
+    {
+      "id": "delirium-splinters",
+      "name": "Dedicated Delirium splinter farming",
+      "tier": "C",
+      "stage": "Budget",
+      "confidence": "Medium",
+      "difficulty": 4,
+      "investment": 2,
+      "why": "GeneralMort tracked a median of seven splinters over 12 maps on three Delirium tablets and 200% fog. The small comparisons with Irradiated and Abyss tablets each had a median of eight.",
+      "risk": "Two maps supplied 102 of the 178 splinters. At the Jan 1 exchange price, seven splinters were worth about a quarter of a divine before costs.",
+      "waystone": "T15",
+      "where": "200% Delirium maps in the tracked sample",
+      "how": "Prioritize boss shards and pick up splinters during the encounter. Compare results across several maps because a few large stacks can account for most of the returns.",
+      "sell": "Simulacrum Splinters or complete Simulacrums",
+      "masters": [
+        {
+          "label": "Recommended",
+          "master": "Jado",
+          "picks": [
+            "Partial Translations",
+            "Unexpected Missions",
+            "Unforeseen Threats",
+            "Keen Appraisal"
+          ],
+          "basis": "Full set",
+          "source": {
+            "creator": "ronarray",
+            "type": "Video",
+            "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ"
+          },
+          "note": "ronarray's Delirium setup."
+        }
+      ],
+      "tablets": [
+        {
+          "label": "Boss setup",
+          "count": 2,
+          "name": "Delirium Tablet",
+          "required": [
+            "About 25% more likely unique bosses"
+          ],
+          "extras": [
+            "Increased monster rarity"
+          ]
+        },
+        {
+          "label": "Boss setup",
+          "count": 1,
+          "name": "Delirium Tablet",
+          "required": [
+            "Increased Delirium pack size"
+          ],
+          "extras": [
+            "Increased monster rarity"
+          ]
+        },
+        {
+          "label": "Tracked splinter setup",
+          "count": 3,
+          "name": "Delirium Tablet",
+          "required": [
+            "Larger stacks of Simulacrum Splinters",
+            "Higher chance of unique bosses"
+          ],
+          "extras": []
+        }
+      ],
+      "tree": null,
+      "guides": [
+        {
+          "creator": "GeneralMort",
+          "type": "Reddit post",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yvyb65/i_tracked_nearly_every_map_i_ran_this_league/"
+        },
+        {
+          "creator": "SpookyDS",
+          "type": "Reddit post",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yxe59x/simulacrum_splinter_drop_rates_are_far_too_low_in/"
+        }
+      ],
+      "credits": [
+        {
+          "creator": "INEDEVKA",
+          "url": "https://www.youtube.com/watch?v=34dcGCxevR4",
+          "figure": "A Mageblood in two days claimed"
+        },
+        {
+          "creator": "Retro Gaming",
+          "url": "https://www.youtube.com/watch?v=L-w98HvdHNA",
+          "figure": "About 200 splinters and spare Simulacrums from under 40 maps, claimed"
+        },
+        {
+          "creator": "GeneralMort",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yvyb65/i_tracked_nearly_every_map_i_ran_this_league/",
+          "figure": "178 splinters over 12 maps, median 7. The top two maps supplied 102."
+        },
+        {
+          "creator": "ronarray",
+          "url": "https://www.youtube.com/watch?v=Y0M3px6GkQQ",
+          "figure": "",
+          "shared": "run"
+        },
+        {
+          "creator": "SpookyDS",
+          "url": "https://www.reddit.com/r/PathOfExile2/comments/1yxe59x/simulacrum_splinter_drop_rates_are_far_too_low_in/",
+          "figure": "",
+          "shared": "run"
         }
       ]
     },
@@ -2119,8 +2435,8 @@
       "confidence": "Medium",
       "difficulty": 1,
       "investment": 1,
-      "why": "A gentle first farm: ImSidVicious sold about 15 divines of essences during a 30 to 40 map progression. Essence of Horror is up 43% since Dec 26.",
-      "risk": "Most essences sell for well under a tenth of a divine. Move on once you reach T15.",
+      "why": "A gentle first farm. ImSidVicious sold about 15 divines of essences during 30 to 40 progression maps.",
+      "risk": "Most regular essences sell for far less than a divine. Bloodbound Essences are a separate, limited Hunting Ground opportunity.",
       "waystone": "Any tier with three or more modifiers",
       "where": "Along your progression path",
       "how": "Corrupt essences you don't want and reforge leftovers three to one.",
@@ -2186,16 +2502,16 @@
       "id": "buried-strongboxes",
       "name": "Buried strongboxes",
       "tier": "F",
-      "stage": "High investment",
+      "stage": "Utility",
       "confidence": "Medium",
       "difficulty": 4,
       "investment": 2,
-      "why": "Useful only for building Delirium fog to 200% quickly.",
-      "risk": "BawLoch puts it in the lowest tier as income.",
-      "waystone": "T15; 37%+ monster rarity",
-      "where": "Maps you want fogged",
-      "how": "Use it only to raise Delirium from 0 to 200%.",
-      "sell": "Cryptic Keys (about 0.2 divines each) if you run the Jado version",
+      "why": "BawLoch recommends Expedition's buried boxes to build fog to 200% on a non-city map before using the city cluster.",
+      "risk": "The F rates standalone currency income. This setup is useful for preparing Delirium, and Cryptic Keys do not reopen buried boxes.",
+      "waystone": "T15 with rare monster and pack modifiers",
+      "where": "First non-city map in a Grand Mirror's fog cluster",
+      "how": "Use the extra boxes and rare packs to push the cluster toward 200% before running the valuable city nodes.",
+      "sell": "200% fog for the next maps",
       "masters": [
         {
           "label": "Raising Delirium",
@@ -2256,8 +2572,8 @@
       "guides": [
         {
           "creator": "BawLoch",
-          "type": "Guide",
-          "url": "https://maxroll.gg/poe2/currency/buried-strongbox-farming-strategy"
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0"
         },
         {
           "creator": "Redviles",
@@ -2268,7 +2584,7 @@
       "credits": [
         {
           "creator": "BawLoch",
-          "url": "https://maxroll.gg/poe2/currency/buried-strongbox-farming-strategy",
+          "url": "https://www.youtube.com/watch?v=-Kwg8C60nM0",
           "figure": "",
           "shared": "guide"
         },

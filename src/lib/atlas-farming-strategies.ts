@@ -68,12 +68,12 @@ const MASTER_EMBLEMS: Record<MasterName, string> = {
   Hilda: `<path d="M9 4c12 3 16 12 14 24"/><path d="M9 4l14 24M5 27L24 8M24 8h-6M24 8v6"/>`,
 };
 
-// Shown under a creator whose sources give no figure for the farm.
+// Shown under a source credit that has no figure for the farm.
 const NO_RESULTS: Record<string, string> = {
-  run: "No results shared",
-  ranking: "No results shared, ranking only",
-  guide: "No results shared, guide only",
-  setup: "No results shared, setup only",
+  run: "No figures reported",
+  ranking: "Ranking only",
+  guide: "Guide only",
+  setup: "Setup only",
 };
 
 const EXTERNAL = `target="_blank" rel="noopener"`;
@@ -170,7 +170,7 @@ function renderBody(s: Strategy): string {
     block("What to sell", text(s.sell)) +
     block("Atlas tree choices", s.tree ? bullets(s.tree.choices) : "") +
     `</div><div class="afs-detail-side"><h4 class="afs-block__title">Atlas Master</h4>${s.masters.map(renderMaster).join("")}</div></div>` +
-    block("Creators and their results", `<ul class="afs-credits">${credits}</ul>`) +
+    block("Sources and results", `<ul class="afs-credits">${credits}</ul>`) +
     `</div>`
   );
 }
@@ -346,10 +346,14 @@ const JS = `
   `.trim();
 
 const checkedDate = new Date(`${data.checkedAt}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+const reviewLinks = data.reviewSources.map((source) =>
+  `<a href="${esc(source.url)}" ${EXTERNAL}>${esc(source.creator)}’s ${esc(source.type.toLowerCase())}</a>`
+).join(" and ");
 
 const BODY =
   `<h2>Path of Exile 2 1.0 currency farming tier list</h2>` +
-  `<p>The best currency farms in patch 1.0, ranked S to F for softcore trade. Pick a strategy to see its Atlas Master, waystone, tablets, map targets and the creators who tested it.</p>` +
+  `<p>The best currency farms in patch 1.0, ranked S to F for softcore trade. Pick a strategy to see its Atlas Master, waystone, tablets, map targets and the evidence behind its tier.</p>` +
+  (reviewLinks ? `<p class="afs-foot">This update draws on ${reviewLinks} alongside firsthand runs and trade prices.</p>` : "") +
   `<div class="afs-tierlist">${TIER_ORDER.map(renderTierRow).join("")}</div>` +
   `<div class="afs-bar"><div class="afs-legend">` +
   `<span>${stars("Difficulty", 3)} Difficulty: more stars are harder to run</span>` +
@@ -359,7 +363,7 @@ const BODY =
   `<button type="button" class="ui-action afs-toolbtn" id="afs-collapse-all">Collapse all</button>` +
   `</div></div>` +
   `<div class="afs-list">${STRATEGIES.map(renderAccordionItem).join("")}</div>` +
-  `<p class="afs-foot">Checked ${checkedDate} on patch ${esc(data.patch)}, in ${esc(data.league)}. Prices move daily. S and A need at least two independent creators with 1.0 results, footage or rankings behind them. Figures marked as claimed come from the creator and weren't tracked. "No results shared" means we found no figures from that creator for that farm.</p>`;
+  `<p class="afs-foot">Checked ${checkedDate} on patch ${esc(data.patch)}, in ${esc(data.league)}. Prices move daily. S and A need 1.0 results, footage or rankings from at least two independent people. The sources include creator guides and first-person Reddit reports. Figures marked as claimed are self-reported without a tracked sample.</p>`;
 
 export function generateAtlasFarmingStrategies(_attrs: Record<string, string>, nonce?: string): string {
   return `<div id="afs-root"><style${nonceAttr(nonce)}>${CSS}</style>${BODY}<script${nonceAttr(nonce)}>${JS}</script></div>`;

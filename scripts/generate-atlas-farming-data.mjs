@@ -131,7 +131,14 @@ export function buildData(tables) {
   });
   strategies.sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier));
 
-  return { patch: meta.patch, checkedAt: meta.checked, league: meta.league, masters, strategies };
+  return {
+    patch: meta.patch,
+    checkedAt: meta.checked,
+    league: meta.league,
+    reviewSources: meta.review_sources ? list(meta.review_sources).map((id) => source(id, "review_sources")) : [],
+    masters,
+    strategies,
+  };
 }
 
 async function main() {
